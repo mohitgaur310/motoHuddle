@@ -22,7 +22,7 @@ export const ThemeComparison: React.FC = () => {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-            Riders go from bright sun on a handlebar mount to dark highways after sunset. Use light mode, dark mode, or let Bikers follow your phone's setting.
+            Riders go from bright sun on a handlebar mount to dark highways after sunset. Use light mode, dark mode, or let MotoHuddle follow your phone's setting.
           </p>
         </div>
 

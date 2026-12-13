@@ -39,7 +39,7 @@ export const LiveRideSpotlight: React.FC = () => {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-            Group rides break apart at traffic signals and on ghat roads. Bikers keeps the pack together with a check-in lobby before rollout, a live convoy map on the road, and a safety car the whole group can see.
+            Group rides break apart at traffic signals and on ghat roads. MotoHuddle keeps the pack together with a check-in lobby before rollout, a live convoy map on the road, and a safety car the whole group can see.
           </p>
         </div>
 
@@ -363,7 +363,7 @@ export const LiveRideSpotlight: React.FC = () => {
               </div>
 
               <p className="text-xs text-light-muted dark:text-dark-muted leading-relaxed">
-                When riders reach the destination, Bikers notifies the convoy. The host can then explore more stops, head back home together, or end the ride and see the summary.
+                When riders reach the destination, MotoHuddle notifies the convoy. The host can then explore more stops, head back home together, or end the ride and see the summary.
               </p>
             </div>
 

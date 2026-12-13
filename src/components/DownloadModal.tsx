@@ -53,7 +53,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
             <span>Universal App Download</span>
           </div>
           <h3 className="font-montserrat font-black text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-            Get Bikers On Your Device
+            Get MotoHuddle On Your Device
           </h3>
           <p className="text-xs sm:text-sm text-light-muted dark:text-dark-muted mt-1">
             Scan the QR code with your smartphone camera or download directly from the app store.

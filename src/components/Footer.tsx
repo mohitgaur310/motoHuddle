@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
+import logo from '../assets/logo.png';
 import { 
-  Navigation, 
   Apple, 
   Smartphone, 
   Send, 
@@ -36,12 +36,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
           {/* Brand Info Column */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-crimson to-brand-blue shadow-glow-blue">
-                <Navigation className="w-5 h-5 text-white transform -rotate-45" />
-              </div>
+              <img src={logo} alt="MotoHuddle logo" className="shrink-0 h-11 w-auto object-contain" />
               <div>
                 <span className="font-montserrat font-black text-2xl tracking-tight leading-none text-light-text dark:text-white">
-                  BIKERS<span className="text-brand-crimson">.</span>
+                  MOTO<span className="text-brand-crimson">HUDDLE</span>
                 </span>
                 <div className="text-[10px] uppercase font-bold tracking-widest text-brand-blue dark:text-dark-secondary">
                   GROUP RIDES, TOGETHER
@@ -148,7 +146,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-light-muted dark:text-dark-muted gap-4">
           <div className="flex items-center gap-2">
-            <span>© {new Date().getFullYear()} Bikers. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} MotoHuddle. All rights reserved.</span>
           </div>
 
           <div className="flex items-center gap-6">

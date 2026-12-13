@@ -1,114 +1,78 @@
-import type { CommunityPost, LobbyRider } from '../types';
+// Feature descriptions for the marketing site. No rider names, profiles or personal data.
 
-export const LOBBY_RIDERS: LobbyRider[] = [
+export type SocialFeatureIcon = 'Camera' | 'Heart' | 'UserPlus' | 'MessageSquare' | 'Users' | 'Megaphone' | 'Search';
+
+export interface SocialFeature {
+  id: string;
+  icon: SocialFeatureIcon;
+  title: string;
+  description: string;
+}
+
+export const SOCIAL_FEATURES: SocialFeature[] = [
   {
-    id: 'r1',
-    name: 'Marco "Apex" Rossi',
-    handle: '@apex_rossi',
-    role: 'Lead Scout',
-    bike: 'Ducati Multistrada V4 Pikes Peak',
-    batteryPercent: 96,
-    speedKmh: 84,
-    status: 'Live Riding',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-    distanceAheadM: 450,
+    id: 'feed',
+    icon: 'Camera',
+    title: 'Ride Feed & Stories',
+    description: 'Post photos from your rides and share stories with the riders who follow you.',
   },
   {
-    id: 'r2',
-    name: 'Sarah "Valkyrie" Chen',
-    handle: '@valkyrie_moto',
-    role: 'Convoy Lead',
-    bike: 'BMW R 1250 GS Trophy',
-    batteryPercent: 92,
-    speedKmh: 81,
-    status: 'Live Riding',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
-    distanceAheadM: 120,
+    id: 'engage',
+    icon: 'Heart',
+    title: 'Likes & Comments',
+    description: 'React to posts and reply in threaded comments to keep the conversation going.',
   },
   {
-    id: 'r3',
-    name: 'Julian Vance (You)',
-    handle: '@julian_adv',
-    role: 'Midfield Rider',
-    bike: 'Triumph Scrambler 1200 XE',
-    batteryPercent: 88,
-    speedKmh: 82,
-    status: 'Live Riding',
-    avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80',
-    distanceAheadM: 0,
+    id: 'follow',
+    icon: 'UserPlus',
+    title: 'Follow Riders',
+    description: 'Follow riders you meet on the road and get suggestions for people to ride with.',
   },
   {
-    id: 'r4',
-    name: 'Devon "Anchor" Miller',
-    handle: '@devon_sweeper',
-    role: 'Sweeper',
-    bike: 'Yamaha Ténéré 700 Rally',
-    batteryPercent: 79,
-    speedKmh: 79,
-    status: 'Live Riding',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-    distanceAheadM: -180,
+    id: 'chat',
+    icon: 'MessageSquare',
+    title: 'Trip Group Chat',
+    description: 'Every ride gets its own group chat, plus private messages with any rider.',
   },
   {
-    id: 'r5',
-    name: 'Unit-01 Support Chase',
-    handle: '@squad_escort_alpha',
-    role: 'Safety Escort Chase',
-    bike: 'Ford Ranger Raptor (Trailer + Medic)',
-    batteryPercent: 100,
-    speedKmh: 78,
-    status: 'Live Riding',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
-    distanceAheadM: -350,
+    id: 'communities',
+    icon: 'Users',
+    title: 'Riding Communities',
+    description: 'Create or join clubs with roles, member invites and community-only rides.',
+  },
+  {
+    id: 'announcements',
+    icon: 'Megaphone',
+    title: 'Announcements',
+    description: 'Club admins can pin announcements so members never miss the next ride.',
   },
 ];
 
-export const COMMUNITY_POSTS: CommunityPost[] = [
+export interface LobbyFeature {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export const LOBBY_FEATURES: LobbyFeature[] = [
   {
-    id: 'post-1',
-    author: 'Elena Rostova',
-    handle: '@elena_canyon',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
-    bike: 'Aprilia Tuono V4 Factory',
-    timeAgo: '2 hours ago',
-    content: 'Just wrapped up the Saturday Morning Twisties lobby! 18 riders and zero drops. The real-time telemetry kept our midfield perfectly spaced through the canyon hairpins. Downloaded the GPX telemetry below!',
-    image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80',
-    gpxStats: {
-      distance: '142.6 km',
-      elevation: '2,140 m',
-      avgSpeed: '76.4 km/h',
-      curves: 84,
-    },
-    likes: 342,
-    comments: 29,
+    id: 'checkin',
+    title: 'Check-in before rollout',
+    description: 'Riders check in at the meetup point so the host can see who is ready.',
   },
   {
-    id: 'post-2',
-    author: 'Vikram "Nomad" Sethi',
-    handle: '@nomad_rides',
-    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80',
-    bike: 'Royal Enfield Himalayan 450',
-    timeAgo: '5 hours ago',
-    content: 'Big shoutout to our Safety Escort vehicle driver Mateo today! A rider punctured on a remote mountain gravel sector, and the chase truck pulled up in under 3 minutes with plug kit and CO2 canisters. Bikers convoy feature is a lifesaver!',
-    likes: 512,
-    comments: 48,
+    id: 'countdown',
+    title: 'Lobby countdown',
+    description: 'A join window counts down to rollout, and the host can extend it if someone is running late.',
   },
   {
-    id: 'post-3',
-    author: 'Tatsuki Takahashi',
-    handle: '@tatsuki_moto',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
-    bike: 'Yamaha MT-09 SP',
-    timeAgo: '1 day ago',
-    content: 'Night tour through Hakone Skyline! The Bikers Dark Mode HUD is effortlessly readable with night-adapted vision. Zero glare, crisp GPS waypoint pings.',
-    image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80',
-    gpxStats: {
-      distance: '88.3 km',
-      elevation: '1,280 m',
-      avgSpeed: '68.2 km/h',
-      curves: 112,
-    },
-    likes: 678,
-    comments: 54,
+    id: 'invites',
+    title: 'Invites & join requests',
+    description: 'Invite riders directly or approve requests to join, all from the ride screen.',
+  },
+  {
+    id: 'start',
+    title: 'Host starts the ride',
+    description: 'When the group is ready, the host starts the ride and everyone gets a notification.',
   },
 ];

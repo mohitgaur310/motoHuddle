@@ -24,41 +24,41 @@ export const PublicRidesDrawer: React.FC<PublicRidesDrawerProps> = ({ isOpen, on
   const publicRides = [
     {
       id: 'ride-1',
-      title: 'Grossglockner High Alpine Dawn Run',
-      host: 'Bavarian Alpine Riders Club',
-      date: 'Saturday, Oct 3, 2026',
-      time: '07:00 AM',
-      meet: 'Ferleiten Toll Station, Austria',
-      pace: 'Spirited Twisties',
+      title: 'Nandi Hills Sunrise Ride',
+      host: 'Bengaluru Weekend Riders',
+      date: 'Sunday, Jan 17, 2027',
+      time: '05:00 AM',
+      meet: 'Hebbal Flyover, Bengaluru',
+      pace: 'Steady Hairpins',
       ridersCount: 16,
       maxRiders: 20,
-      escortCar: 'Volkswagen Amarok 4Motion (Chase + Medic)',
+      escortCar: 'Mahindra Scorpio-N (First-aid + Bike Ramp)',
       image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
     },
     {
       id: 'ride-2',
-      title: 'Pacific Coast Highway Sunset Sweep',
-      host: 'SoCal Canyon Huddle',
-      date: 'Sunday, Oct 4, 2026',
-      time: '03:30 PM',
-      meet: 'Neptune’s Net, Malibu, CA',
-      pace: 'Chilled Cruise',
+      title: 'ECR Coastal Cruise to Puducherry',
+      host: 'Chennai Coast Riders',
+      date: 'Saturday, Jan 23, 2027',
+      time: '05:30 AM',
+      meet: 'Akkarai, East Coast Road, Chennai',
+      pace: 'Easy Cruise',
       ridersCount: 28,
       maxRiders: 35,
-      escortCar: 'Ford F-150 Raptor (Fuel Tank + Recovery Ramp)',
+      escortCar: 'Toyota Innova (Spare Fuel + Tool Kit)',
       image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80',
     },
     {
       id: 'ride-3',
-      title: 'Dragon’s Tail 318 Hairpins Breakfast Rally',
-      host: 'Smoky Mountains Apex Club',
-      date: 'Saturday, Oct 10, 2026',
-      time: '06:30 AM',
-      meet: 'Deals Gap Motorcycle Resort, NC',
-      pace: 'Canyon Master',
+      title: 'Jaisalmer to Longewala Desert Run',
+      host: 'Rajasthan Thar Riders',
+      date: 'Saturday, Jan 30, 2027',
+      time: '07:00 AM',
+      meet: 'Gadisar Lake, Jaisalmer',
+      pace: 'Long Straights',
       ridersCount: 12,
       maxRiders: 15,
-      escortCar: 'Chevy Colorado ZR2 Chase Unit',
+      escortCar: 'Mahindra Thar (Water + First-aid)',
       image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80',
     },
   ];
@@ -110,7 +110,7 @@ export const PublicRidesDrawer: React.FC<PublicRidesDrawerProps> = ({ isOpen, on
             <Search className="w-4 h-4 text-light-muted dark:text-dark-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search by pass, club name, or meet city..."
+              placeholder="Search by route, club or meet city..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-input dark:bg-dark-surface text-light-text dark:text-dark-text text-xs font-semibold focus:outline-none focus:border-brand-blue"

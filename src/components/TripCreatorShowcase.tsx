@@ -17,20 +17,20 @@ import {
   Globe,
   Copy
 } from 'lucide-react';
-import { GARAGE_BIKES } from '../data/garageBikes';
+import { GARAGE_BIKES, garageTitle, garageMeta } from '../data/garageBikes';
 
 export const TripCreatorShowcase: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedBike, setSelectedBike] = useState(GARAGE_BIKES[0].id);
-  const [tripName, setTripName] = useState('Passo Di Gavia Dawn Patrol');
-  const [tripDate, setTripDate] = useState('2026-10-12');
-  const [tripTime, setTripTime] = useState('06:30');
+  const [tripName, setTripName] = useState('Nandi Hills Sunrise Ride');
+  const [tripDate, setTripDate] = useState('2027-01-17');
+  const [tripTime, setTripTime] = useState('05:00');
   const [pace, setPace] = useState<'Chilled' | 'Spirited' | 'Canyon Master'>('Spirited');
   const waypoints = [
-    { id: 1, name: 'Bormio Alpine Square', type: 'Start Point', icon: Mountain },
-    { id: 2, name: 'Gavia Pass Summit (2,652m)', type: 'Scenic Lookout', icon: Mountain },
-    { id: 3, name: 'Rifugio Bonetta Coffee Pit', type: 'Cafe Stop', icon: Coffee },
-    { id: 4, name: 'Ponte di Legno Eni Station', type: 'Fuel Stop (145km)', icon: Fuel },
+    { id: 1, name: 'Hebbal Flyover, Bengaluru', type: 'Meetup Point', icon: Mountain },
+    { id: 2, name: 'Devanahalli Fuel Station', type: 'Fuel Stop (35km)', icon: Fuel },
+    { id: 3, name: 'Nandi Hills Summit', type: 'Destination', icon: Mountain },
+    { id: 4, name: 'Breakfast stop at the foothills', type: 'Food Stop', icon: Coffee },
   ];
   const [hasEscort, setHasEscort] = useState(true);
   const [isPublic, setIsPublic] = useState(true);
@@ -67,7 +67,7 @@ export const TripCreatorShowcase: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Interactive Route Architecture</span>
+            <span>Trip Planner</span>
           </div>
           <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
             Multi-Step Trip Creator.{' '}
@@ -76,7 +76,7 @@ export const TripCreatorShowcase: React.FC = () => {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-            Test the exact 5-step trip generation workflow found inside the Bikers mobile app. Build routes, dial in fuel waypoints, tag safety escort vehicles, and generate instant lobby codes.
+            Try the trip planner below. Pick your bike, set the date and route, add stops, add a safety vehicle, and publish the ride for your crew.
           </p>
         </div>
 
@@ -134,12 +134,12 @@ export const TripCreatorShowcase: React.FC = () => {
                     Step 1: Choose Vehicle from Your Garage
                   </h3>
                   <p className="text-xs text-light-muted dark:text-dark-muted mt-1">
-                    Select which machine from your synced garage you are riding for this adventure.
+                    Pick the bike you're riding from your garage.
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  {GARAGE_BIKES.filter(b => !b.isEscortVehicle).map((bike) => (
+                  {GARAGE_BIKES.filter(b => b.vehicleType === 'bike').map((bike) => (
                     <div
                       key={bike.id}
                       onClick={() => setSelectedBike(bike.id)}
@@ -151,20 +151,20 @@ export const TripCreatorShowcase: React.FC = () => {
                     >
                       <img 
                         src={bike.image} 
-                        alt={bike.name} 
+                        alt={garageTitle(bike)} 
                         className="w-16 h-12 rounded-xl object-cover"
                       />
                       <div className="flex-1">
                         <div className="flex items-center justify-between">
                           <h4 className="font-montserrat font-bold text-sm text-light-text dark:text-dark-text">
-                            {bike.name}
+                            {garageTitle(bike)}
                           </h4>
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-light-input dark:bg-dark-surfaceAlt text-brand-blue">
-                            {bike.category}
+                            Bike
                           </span>
                         </div>
                         <div className="text-xs text-light-muted dark:text-dark-muted mt-0.5">
-                          {bike.engine} • {bike.horsepower} HP
+                          {garageMeta(bike)}
                         </div>
                       </div>
                     </div>
@@ -301,7 +301,7 @@ export const TripCreatorShowcase: React.FC = () => {
               <div className="space-y-5 animate-in fade-in duration-200">
                 <div>
                   <h3 className="font-montserrat font-black text-xl text-light-text dark:text-dark-text">
-                    Step 4: Safety Escort Vehicle Preferences
+                    Step 4: Safety Vehicle
                   </h3>
                   <p className="text-xs text-light-muted dark:text-dark-muted mt-1">
                     Designate chase cars, recovery ramps, and EMT equipment support for peace of mind.
@@ -332,16 +332,16 @@ export const TripCreatorShowcase: React.FC = () => {
                 {hasEscort && (
                   <div className="space-y-3 p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/30">
                     <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                      Selected Escort Asset:
+                      Safety vehicle:
                     </div>
                     <div className="flex items-center gap-3">
                       <Truck className="w-6 h-6 text-emerald-400" />
                       <div>
                         <div className="font-bold text-sm text-light-text dark:text-dark-text">
-                          Unit-01 Ford Ranger Raptor Support Chase
+                          Mahindra Scorpio-N 4x4 (Safety Car)
                         </div>
                         <div className="text-xs text-light-muted dark:text-dark-muted">
-                          Hydraulic Ramp • 120L Spare Fuel • Trauma Medic Kit
+                          Bike ramp • Spare fuel • First-aid kit
                         </div>
                       </div>
                     </div>
@@ -467,10 +467,10 @@ export const TripCreatorShowcase: React.FC = () => {
 
               <div className="p-3 rounded-2xl bg-light-input dark:bg-dark-surfaceAlt border border-light-border dark:border-dark-border">
                 <div className="text-[10px] uppercase font-bold text-light-muted dark:text-dark-muted mb-1">
-                  Host Machine
+                  Your Bike
                 </div>
                 <div className="font-bold text-xs text-light-text dark:text-dark-text">
-                  {GARAGE_BIKES.find(b => b.id === selectedBike)?.name}
+                  {(() => { const b = GARAGE_BIKES.find(x => x.id === selectedBike); return b ? garageTitle(b) : ''; })()}
                 </div>
               </div>
 
@@ -480,7 +480,7 @@ export const TripCreatorShowcase: React.FC = () => {
                   <div className="font-bold text-brand-blue">{pace}</div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
-                  <div className="text-[10px] text-light-muted dark:text-dark-muted font-bold">Escort Truck</div>
+                  <div className="text-[10px] text-light-muted dark:text-dark-muted font-bold">Safety Car</div>
                   <div className="font-bold text-emerald-500">{hasEscort ? 'Linked & Ready' : 'None'}</div>
                 </div>
               </div>

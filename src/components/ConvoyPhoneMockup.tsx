@@ -4,7 +4,7 @@ import {
   BatteryMedium, 
   Radio, 
   AlertTriangle, 
-  Mic, 
+  MessageCircle, 
   TrendingUp, 
   Navigation2, 
   Truck, 
@@ -17,10 +17,10 @@ export const ConvoyPhoneMockup: React.FC = () => {
   const { isDark: globalIsDark } = useTheme();
   // Allow independent phone mode preview or sync with global
   const [phoneMode, setPhoneMode] = useState<'sync' | 'light' | 'dark'>('sync');
-  const [speed, setSpeed] = useState(82);
+  const [speed, setSpeed] = useState(52);
   const [selectedRider, setSelectedRider] = useState<string | null>('you');
   const [sosActive, setSosActive] = useState(false);
-  const [pttActive, setPttActive] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
 
   const isPhoneDark = phoneMode === 'sync' ? globalIsDark : phoneMode === 'dark';
 
@@ -30,18 +30,19 @@ export const ConvoyPhoneMockup: React.FC = () => {
       setSpeed((prev) => {
         const delta = Math.floor(Math.random() * 5) - 2;
         const newSpeed = prev + delta;
-        return newSpeed > 94 ? 92 : newSpeed < 74 ? 76 : newSpeed;
+        return newSpeed > 60 ? 58 : newSpeed < 44 ? 46 : newSpeed;
       });
     }, 2400);
     return () => clearInterval(interval);
   }, []);
 
+  // Demo markers only: roles, no rider names or personal details.
   const riders = [
-    { id: 'scout', name: 'Marco (Scout)', x: '78%', y: '16%', dist: '+450m', color: '#EBC307', role: 'Lead Scout', bike: 'Multistrada V4' },
-    { id: 'lead', name: 'Sarah (Lead)', x: '62%', y: '36%', dist: '+120m', color: '#4B70F5', role: 'Convoy Lead', bike: 'R 1250 GS' },
-    { id: 'you', name: 'You (Midfield)', x: '45%', y: '52%', dist: '0m', color: '#F0535C', role: 'Midfield (You)', bike: 'Scrambler 1200' },
-    { id: 'sweeper', name: 'Devon (Sweeper)', x: '32%', y: '68%', dist: '-180m', color: '#DB1FFF', role: 'Sweeper', bike: 'Ténéré 700' },
-    { id: 'escort', name: 'Unit-01 Chase Car', x: '18%', y: '84%', dist: '-350m', color: '#10B981', role: 'Escort 4x4 Support', bike: 'Ford Raptor Truck' },
+    { id: 'scout', name: 'Lead Scout', x: '78%', y: '16%', dist: '+450m', color: '#EBC307', role: 'Front', bike: 'Checked in' },
+    { id: 'lead', name: 'Convoy Lead', x: '62%', y: '36%', dist: '+120m', color: '#4B70F5', role: 'Front', bike: 'Checked in' },
+    { id: 'you', name: 'You', x: '45%', y: '52%', dist: '0m', color: '#F0535C', role: 'Midfield', bike: 'Checked in' },
+    { id: 'sweeper', name: 'Sweeper', x: '32%', y: '68%', dist: '-180m', color: '#DB1FFF', role: 'Rear', bike: 'Checked in' },
+    { id: 'escort', name: 'Safety Car', x: '18%', y: '84%', dist: '-350m', color: '#10B981', role: 'Support', bike: 'Following the convoy' },
   ];
 
   return (
@@ -103,7 +104,7 @@ export const ConvoyPhoneMockup: React.FC = () => {
             <span>09:41</span>
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-bold text-emerald-400 flex items-center gap-0.5">
-                <Radio className="w-2.5 h-2.5 animate-pulse" /> SAT-LOCKED
+                <Radio className="w-2.5 h-2.5 animate-pulse" /> GPS
               </span>
               <Wifi className="w-3 h-3" />
               <BatteryMedium className="w-3.5 h-3.5" />
@@ -120,7 +121,7 @@ export const ConvoyPhoneMockup: React.FC = () => {
                 </span>
               </div>
               <h4 className="font-montserrat font-bold text-xs tracking-tight truncate max-w-[170px]">
-                Dolomite Alpine Passes
+                Nandi Hills Sunrise Ride
               </h4>
             </div>
 
@@ -162,9 +163,9 @@ export const ConvoyPhoneMockup: React.FC = () => {
             <div className={`p-2 rounded-xl text-center border ${
               isPhoneDark ? 'bg-[#1C1E22] border-white/5' : 'bg-white border-slate-200'
             }`}>
-              <div className="text-[10px] uppercase font-bold text-slate-400">Altitude</div>
+              <div className="text-[10px] uppercase font-bold text-slate-400">Distance</div>
               <div className="font-montserrat font-black text-sm flex items-center justify-center leading-none mt-1">
-                2,140 <span className="text-[9px] text-slate-400 ml-0.5">M</span>
+                38.2 <span className="text-[9px] text-slate-400 ml-0.5">KM</span>
               </div>
             </div>
 
@@ -288,7 +289,7 @@ export const ConvoyPhoneMockup: React.FC = () => {
             <div className="absolute bottom-2 left-2 right-2 p-1.5 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-[9px] flex items-center gap-1.5 shadow-md">
               <Truck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span className="truncate">
-                <strong>Safety Escort Unit:</strong> Ford Raptor • 350m behind • Trauma Kit Ready
+                <strong>Safety Car:</strong> 350m behind the convoy
               </span>
             </div>
 
@@ -298,9 +299,9 @@ export const ConvoyPhoneMockup: React.FC = () => {
           <div className="px-4 py-2">
             <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
               <span className="flex items-center gap-1">
-                <TrendingUp className="w-3 h-3 text-brand-blue" /> Pass Elevation
+                <TrendingUp className="w-3 h-3 text-brand-blue" /> Ride Progress
               </span>
-              <span>Peak: 2,758m</span>
+              <span>38 of 60 km</span>
             </div>
             
             {/* SVG Elevation Contour */}
@@ -322,7 +323,7 @@ export const ConvoyPhoneMockup: React.FC = () => {
                   stroke="#4B70F5"
                   strokeWidth="2"
                 />
-                {/* Rider Dot on Elevation */}
+                {/* Rider position on route */}
                 <circle cx="160" cy="8" r="3.5" fill="#F0535C" stroke="#FFFFFF" strokeWidth="1.5" />
               </svg>
             </div>
@@ -332,23 +333,23 @@ export const ConvoyPhoneMockup: React.FC = () => {
           <div className={`p-3 border-t grid grid-cols-2 gap-2 ${
             isPhoneDark ? 'bg-[#181A1F] border-white/10' : 'bg-slate-100 border-slate-200'
           }`}>
-            {/* Push To Talk */}
+            {/* Ride group chat */}
             <button
-              onMouseDown={() => setPttActive(true)}
-              onMouseUp={() => setPttActive(false)}
-              onTouchStart={() => setPttActive(true)}
-              onTouchEnd={() => setPttActive(false)}
+              onClick={() => {
+                setChatOpen(true);
+                setTimeout(() => setChatOpen(false), 2000);
+              }}
               className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-xs transition-all ${
-                pttActive 
+                chatOpen 
                   ? 'bg-brand-crimson text-white scale-95 shadow-glow-crimson' 
                   : 'bg-brand-blue text-white shadow-sm hover:bg-brand-blue-hover'
               }`}
             >
-              <Mic className="w-3.5 h-3.5" />
-              <span>{pttActive ? 'TRANSMITTING...' : 'HOLD TO TALK'}</span>
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>{chatOpen ? 'OPENING CHAT...' : 'RIDE CHAT'}</span>
             </button>
 
-            {/* SOS Satellite Relay */}
+            {/* SOS alert to the convoy */}
             <button
               onClick={() => {
                 setSosActive(true);
@@ -363,7 +364,7 @@ export const ConvoyPhoneMockup: React.FC = () => {
               }`}
             >
               <AlertTriangle className="w-3.5 h-3.5" />
-              <span>{sosActive ? 'BEACON SENT!' : 'CONVOY SOS'}</span>
+              <span>{sosActive ? 'SOS SENT!' : 'CONVOY SOS'}</span>
             </button>
           </div>
 

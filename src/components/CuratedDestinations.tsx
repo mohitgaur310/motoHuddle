@@ -4,9 +4,7 @@ import {
   Flame, 
   TrendingUp, 
   MapPin, 
-  Download, 
   Clock, 
-  Check, 
   Eye
 } from 'lucide-react';
 import { DESTINATIONS } from '../data/destinations';
@@ -15,7 +13,6 @@ import type { RouteDestination } from '../types';
 export const CuratedDestinations: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeRouteModal, setActiveRouteModal] = useState<RouteDestination | null>(null);
-  const [downloadSuccess, setDownloadSuccess] = useState<string | null>(null);
 
   const categories = ['All', 'Mountain Passes', 'Coastal Cruises', 'Desert Trails', 'Weekend Escapes'];
 
@@ -23,33 +20,9 @@ export const CuratedDestinations: React.FC = () => {
     ? DESTINATIONS
     : DESTINATIONS.filter(d => d.category === selectedCategory);
 
-  const handleDownloadGpx = (route: RouteDestination) => {
-    // Generate simulated GPX XML download
-    const gpxData = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Bikers App - https://bikersapp.com">
-  <metadata>
-    <name>${route.title}</name>
-    <desc>${route.description}</desc>
-  </metadata>
-  <trk>
-    <name>${route.title}</name>
-    <trkseg>
-      <trkpt lat="46.5293" lon="10.4531"><ele>${route.elevationGainM}</ele></trkpt>
-    </trkseg>
-  </trk>
-</gpx>`;
-    const blob = new Blob([gpxData], { type: 'application/gpx+xml' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${route.id}-bikers-telemetry.gpx`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    setDownloadSuccess(route.id);
-    setTimeout(() => setDownloadSuccess(null), 2500);
+  const handleOpenInMaps = (route: RouteDestination) => {
+    const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(route.startPoint)}&destination=${encodeURIComponent(route.endPoint)}&travelmode=driving`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -61,7 +34,7 @@ export const CuratedDestinations: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-amber/10 text-brand-amber text-xs font-bold uppercase tracking-wider mb-3">
               <Compass className="w-3.5 h-3.5" />
-              <span>Crowdsourced Canyon Library</span>
+              <span>Popular Routes</span>
             </div>
             <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text">
               Curated Routes &{' '}
@@ -71,7 +44,7 @@ export const CuratedDestinations: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-light-muted dark:text-dark-muted max-w-md mt-4 md:mt-0">
-            Over 240,000 verified twisty kilometers logged and rated by local clubs. Filter by surface quality, twistiness index, and elevation gain.
+            Popular riding routes across India, from Himalayan passes to coastal cruises. Compare distance, climb and how twisty each road is.
           </p>
         </div>
 
@@ -183,28 +156,15 @@ export const CuratedDestinations: React.FC = () => {
                     className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-light-border dark:border-dark-border text-xs font-bold text-light-text dark:text-dark-text hover:border-brand-blue transition-colors"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    <span>View Telemetry</span>
+                    <span>Route Details</span>
                   </button>
 
                   <button
-                    onClick={() => handleDownloadGpx(dest)}
-                    className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-sm ${
-                      downloadSuccess === dest.id
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-brand-blue hover:bg-brand-blue-hover text-white'
-                    }`}
+                    onClick={() => handleOpenInMaps(dest)}
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-sm bg-brand-blue hover:bg-brand-blue-hover text-white"
                   >
-                    {downloadSuccess === dest.id ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" />
-                        <span>Saved GPX!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Export GPX</span>
-                      </>
-                    )}
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>Open in Maps</span>
                   </button>
                 </div>
 
@@ -244,7 +204,7 @@ export const CuratedDestinations: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-light-muted dark:text-dark-muted">Twistiness Benchmark:</span>
-                  <span className="font-bold text-brand-crimson">{activeRouteModal.twistinessScore} / 10 Hairpin Rating</span>
+                  <span className="font-bold text-brand-crimson">{activeRouteModal.twistinessScore} / 10</span>
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-light-muted dark:text-dark-muted">Recommended Class:</span>
@@ -254,11 +214,11 @@ export const CuratedDestinations: React.FC = () => {
 
               <div className="flex gap-3">
                 <button
-                  onClick={() => handleDownloadGpx(activeRouteModal)}
+                  onClick={() => handleOpenInMaps(activeRouteModal)}
                   className="flex-1 py-3 rounded-xl bg-brand-blue text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Download Route Telemetry (.GPX)</span>
+                  <MapPin className="w-4 h-4" />
+                  <span>Open Route in Google Maps</span>
                 </button>
               </div>
             </div>

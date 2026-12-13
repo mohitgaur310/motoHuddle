@@ -44,13 +44,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
                   BIKERS<span className="text-brand-crimson">.</span>
                 </span>
                 <div className="text-[10px] uppercase font-bold tracking-widest text-brand-blue dark:text-dark-secondary">
-                  CONVOY & RIDE TELEMETRY
+                  GROUP RIDES, TOGETHER
                 </div>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm text-light-muted dark:text-dark-muted max-w-sm leading-relaxed">
-              The social ride planning and convoy navigation engine trusted by over 50,000 riders worldwide. Zero-drop mesh telemetry, real-time safety escort vehicle tracking, and curated hairpin libraries.
+              The social app for motorcycle group rides. Find your next ride, plan it with your crew, ride it live together, and stay connected after.
             </p>
 
             {/* Store Download CTA Badges */}
@@ -87,10 +87,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
             <ul className="space-y-2 text-xs text-light-muted dark:text-dark-muted">
               <li><a href="#live-ride" className="hover:text-brand-blue transition-colors">RideLive Convoy Radar</a></li>
               <li><a href="#live-ride" className="hover:text-brand-blue transition-colors">HostRideLobby Muster</a></li>
-              <li><a href="#safety-escort" className="hover:text-brand-blue transition-colors">Support Escort Car Tagging</a></li>
-              <li><a href="#trip-planner" className="hover:text-brand-blue transition-colors">5-Step Route Architect</a></li>
-              <li><a href="#digital-garage" className="hover:text-brand-blue transition-colors">Digital Garage & AddBike</a></li>
-              <li><a href="#scenic-routes" className="hover:text-brand-blue transition-colors">GPX Telemetry Exporter</a></li>
+              <li><a href="#safety-escort" className="hover:text-brand-blue transition-colors">Safety Vehicles</a></li>
+              <li><a href="#trip-planner" className="hover:text-brand-blue transition-colors">Trip Planner</a></li>
+              <li><a href="#digital-garage" className="hover:text-brand-blue transition-colors">Digital Garage</a></li>
+              <li><a href="#scenic-routes" className="hover:text-brand-blue transition-colors">Popular Routes</a></li>
             </ul>
           </div>
 
@@ -100,12 +100,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
               Safety & Governance
             </h4>
             <ul className="space-y-2 text-xs text-light-muted dark:text-dark-muted">
-              <li><a href="#safety" className="hover:text-brand-blue transition-colors">SOS Satellite Protocol</a></li>
+              <li><a href="#safety" className="hover:text-brand-blue transition-colors">SOS Alerts</a></li>
               <li><a href="#guidelines" className="hover:text-brand-blue transition-colors">Convoy Riding Code</a></li>
               <li><a href="#privacy" className="hover:text-brand-blue transition-colors">Rider Privacy Policy</a></li>
               <li><a href="#terms" className="hover:text-brand-blue transition-colors">Terms of Service</a></li>
-              <li><a href="#escort" className="hover:text-brand-blue transition-colors">Escort Vehicle Standards</a></li>
-              <li><a href="#mesh" className="hover:text-brand-blue transition-colors">Offline Mesh Encryption</a></li>
+              <li><a href="#escort" className="hover:text-brand-blue transition-colors">Safety Vehicle Guidelines</a></li>
             </ul>
           </div>
 
@@ -115,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
               The Weekend Huddle
             </h4>
             <p className="text-xs text-light-muted dark:text-dark-muted leading-relaxed">
-              Curated mountain passes, canyon condition reports, and upcoming regional rally invites delivered every Thursday.
+              New routes, ride ideas and community ride invites in your inbox.
             </p>
 
             <form onSubmit={handleSubscribe} className="space-y-2">
@@ -149,7 +148,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-light-muted dark:text-dark-muted gap-4">
           <div className="flex items-center gap-2">
-            <span>© {new Date().getFullYear()} Bikers Mobile Technologies, Inc. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Bikers. All rights reserved.</span>
           </div>
 
           <div className="flex items-center gap-6">

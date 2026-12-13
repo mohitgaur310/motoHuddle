@@ -8,19 +8,20 @@ import { CuratedDestinations } from './components/CuratedDestinations';
 import { GarageAndCommunity } from './components/GarageAndCommunity';
 import { ThemeComparison } from './components/ThemeComparison';
 import { DownloadModal } from './components/DownloadModal';
-import { PublicRidesDrawer } from './components/PublicRidesDrawer';
 import { Footer } from './components/Footer';
 
 export const AppContent: React.FC = () => {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
-  const [publicRidesOpen, setPublicRidesOpen] = useState(false);
+  const scrollToFeatures = () => {
+    document.getElementById('live-ride')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <div className="min-h-screen flex flex-col transition-colors duration-300">
       {/* Sticky Blurred Glass Navigation */}
       <Navbar 
         onOpenDownload={() => setDownloadModalOpen(true)}
-        onOpenPublicRides={() => setPublicRidesOpen(true)}
+        onSeeFeatures={scrollToFeatures}
       />
 
       {/* Main Marketing Content Flow */}
@@ -28,7 +29,7 @@ export const AppContent: React.FC = () => {
         {/* 1. Hero Section with Interactive Phone Mockup */}
         <Hero 
           onOpenDownload={() => setDownloadModalOpen(true)}
-          onOpenPublicRides={() => setPublicRidesOpen(true)}
+          onSeeFeatures={scrollToFeatures}
         />
 
         {/* 2. Live Ride & Safety Escort Spotlight (HostRideLobby & RideLive) */}
@@ -58,10 +59,6 @@ export const AppContent: React.FC = () => {
         onClose={() => setDownloadModalOpen(false)}
       />
 
-      <PublicRidesDrawer 
-        isOpen={publicRidesOpen}
-        onClose={() => setPublicRidesOpen(false)}
-      />
     </div>
   );
 };

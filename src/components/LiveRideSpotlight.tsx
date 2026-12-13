@@ -8,16 +8,11 @@ import {
   Activity, 
   RadioTower
 } from 'lucide-react';
-import { LOBBY_RIDERS } from '../data/communityFeed';
+import { LOBBY_FEATURES } from '../data/communityFeed';
 
 export const LiveRideSpotlight: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'lobby' | 'live'>('lobby');
   const [sosSimulated, setSosSimulated] = useState(false);
-  const [selectedRoleFilter, setSelectedRoleFilter] = useState<string>('all');
-
-  const filteredRiders = selectedRoleFilter === 'all' 
-    ? LOBBY_RIDERS 
-    : LOBBY_RIDERS.filter(r => r.role.toLowerCase().includes(selectedRoleFilter.toLowerCase()));
 
   const triggerSos = () => {
     setSosSimulated(true);
@@ -35,16 +30,16 @@ export const LiveRideSpotlight: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-crimson/10 text-brand-crimson text-xs font-bold uppercase tracking-wider mb-3">
             <Radio className="w-3.5 h-3.5 animate-pulse" />
-            <span>Convoy & Safety Architecture</span>
+            <span>Convoy & Safety</span>
           </div>
           <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
             Never Lose a Rider.{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-crimson to-brand-blue">
-              HostRideLobby & RideLive.
+              Lobby to Live Ride.
             </span>
           </h2>
           <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-            Group rides often break apart at traffic lights and mountain hairpins. Bikers synchronizes the whole pack with real-time telemetry, automated convoy sweepers, and dedicated escort car oversight.
+            Group rides break apart at traffic signals and on ghat roads. Bikers keeps the pack together with a check-in lobby before rollout, a live convoy map on the road, and a safety car the whole group can see.
           </p>
         </div>
 
@@ -60,7 +55,7 @@ export const LiveRideSpotlight: React.FC = () => {
               }`}
             >
               <Users className="w-4 h-4" />
-              <span>HostRideLobby (Pre-Ride Muster)</span>
+              <span>Ride Lobby (Before Rollout)</span>
             </button>
             <button
               onClick={() => setActiveTab('live')}
@@ -71,7 +66,7 @@ export const LiveRideSpotlight: React.FC = () => {
               }`}
             >
               <Activity className="w-4 h-4" />
-              <span>RideLive (Active Convoy)</span>
+              <span>Live Ride (On the Road)</span>
             </button>
           </div>
         </div>
@@ -92,15 +87,15 @@ export const LiveRideSpotlight: React.FC = () => {
                     </div>
                     <div>
                       <div className="font-montserrat font-black text-sm uppercase tracking-wide">
-                        CRITICAL CONVOY SOS BROADCAST
+                        CONVOY SOS ALERT
                       </div>
                       <div className="text-xs text-red-100">
-                        Rider Devon (Sweeper) triggered SOS at KM 44.8 • Escort Car Unit-01 rerouted with trauma kit & trailer!
+                        A rider sent an SOS at KM 44.8 • Their location is shared with the convoy and the safety car.
                       </div>
                     </div>
                   </div>
                   <span className="text-xs font-mono font-bold bg-black/30 px-2.5 py-1 rounded-lg">
-                    SAT-ACK 0.2s
+                    LIVE
                   </span>
                 </div>
               )}
@@ -121,16 +116,16 @@ export const LiveRideSpotlight: React.FC = () => {
                         </span>
                       </div>
                       <h3 className="font-montserrat font-black text-2xl text-light-text dark:text-dark-text mt-1">
-                        High Alps Saturday Run
+                        Nandi Hills Sunrise Ride
                       </h3>
                       <p className="text-xs text-light-muted dark:text-dark-muted">
-                        Meet Point: Passo Sella Lookout • Rollout: 08:30 AM CET • 5 Confirmed
+                        Meet Point: Hebbal Flyover, Bengaluru • Rollout: 05:00 AM IST • 5 Confirmed
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <span className="px-3 py-1.5 rounded-xl bg-light-surface dark:bg-dark-surfaceAlt border border-light-border dark:border-dark-border text-xs font-semibold text-light-text dark:text-dark-text">
-                        Pace: <strong className="text-brand-crimson">Spirited Twisties</strong>
+                        Pace: <strong className="text-brand-crimson">Steady Hairpins</strong>
                       </span>
                     </div>
                   </div>
@@ -143,93 +138,46 @@ export const LiveRideSpotlight: React.FC = () => {
                         <span>Lead Scout Assigned</span>
                       </div>
                       <p className="text-[11px] text-light-muted dark:text-dark-muted">
-                        Marco Rossi clears corners and checks gravel patches 500m ahead.
+                        One rider goes ahead and calls out potholes and gravel.
                       </p>
                     </div>
 
                     <div className="p-3.5 rounded-2xl bg-light-input dark:bg-dark-surfaceAlt border border-light-border dark:border-dark-border">
                       <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-1">
                         <CheckCircle className="w-4 h-4" />
-                        <span>Sweeper Lock-in</span>
+                        <span>Sweeper Assigned</span>
                       </div>
                       <p className="text-[11px] text-light-muted dark:text-dark-muted">
-                        Devon anchors rear pack with tool kit to prevent any rider stranding.
+                        One rider stays at the back so nobody gets left behind.
                       </p>
                     </div>
 
                     <div className="p-3.5 rounded-2xl bg-light-input dark:bg-dark-surfaceAlt border border-light-border dark:border-dark-border">
                       <div className="flex items-center gap-2 text-xs font-bold text-brand-blue mb-1">
                         <Truck className="w-4 h-4" />
-                        <span>Support Escort Linked</span>
+                        <span>Safety Car Linked</span>
                       </div>
                       <p className="text-[11px] text-light-muted dark:text-dark-muted">
-                        Ford Raptor chase vehicle loaded with 120L fuel, trailer, and trauma pack.
+                        A support car follows the group with a first-aid kit and tools.
                       </p>
                     </div>
                   </div>
 
-                  {/* Rider Roster List */}
+                  {/* Lobby features */}
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <h4 className="font-montserrat font-bold text-sm text-light-text dark:text-dark-text uppercase tracking-wider">
-                        Roster & Vehicle Assignment ({filteredRiders.length})
-                      </h4>
-                      <div className="flex gap-1">
-                        {['all', 'Scout', 'Lead', 'Chase'].map(filter => (
-                          <button
-                            key={filter}
-                            onClick={() => setSelectedRoleFilter(filter)}
-                            className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-                              selectedRoleFilter === filter 
-                                ? 'bg-brand-blue text-white' 
-                                : 'bg-light-input dark:bg-dark-surface text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-white'
-                            }`}
-                          >
-                            {filter}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="divide-y divide-light-border dark:divide-dark-border border border-light-border dark:border-dark-border rounded-2xl overflow-hidden bg-light-surface dark:bg-dark-surface">
-                      {filteredRiders.map((rider) => (
-                        <div key={rider.id} className="p-3 sm:p-4 flex items-center justify-between hover:bg-light-input/50 dark:hover:bg-dark-surfaceAlt/50 transition-colors">
-                          <div className="flex items-center gap-3">
-                            <img 
-                              src={rider.avatar} 
-                              alt={rider.name} 
-                              className="w-10 h-10 rounded-full object-cover border-2 border-brand-blue/30"
-                            />
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <span className="font-bold text-sm text-light-text dark:text-dark-text">
-                                  {rider.name}
-                                </span>
-                                <span className="text-xs text-light-muted dark:text-dark-muted">
-                                  {rider.handle}
-                                </span>
-                              </div>
-                              <div className="text-xs text-light-muted dark:text-dark-muted flex items-center gap-2 mt-0.5">
-                                <span className="font-medium text-brand-blue dark:text-dark-secondary">
-                                  {rider.bike}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-3">
-                            <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                              rider.role === 'Lead Scout' 
-                                ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' 
-                                : rider.role === 'Safety Escort Chase'
-                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                                : 'bg-brand-blue/15 text-brand-blue'
-                            }`}>
-                              {rider.role}
-                            </span>
-                            <span className="flex items-center gap-1 text-xs font-semibold text-emerald-500">
-                              <CheckCircle className="w-3.5 h-3.5" /> Ready
-                            </span>
+                    <h4 className="font-montserrat font-bold text-sm text-light-text dark:text-dark-text uppercase tracking-wider mb-3">
+                      What happens in the lobby
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {LOBBY_FEATURES.map((feature) => (
+                        <div
+                          key={feature.id}
+                          className="p-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-start gap-3"
+                        >
+                          <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                          <div>
+                            <div className="font-bold text-sm text-light-text dark:text-dark-text">{feature.title}</div>
+                            <p className="text-xs text-light-muted dark:text-dark-muted mt-0.5">{feature.description}</p>
                           </div>
                         </div>
                       ))}
@@ -247,10 +195,10 @@ export const LiveRideSpotlight: React.FC = () => {
                       <div className="w-3 h-3 rounded-full bg-emerald-500 animate-ping" />
                       <div>
                         <div className="font-montserrat font-black text-lg text-light-text dark:text-dark-text">
-                          ACTIVE CONVOY TELEMETRY
+                          LIVE CONVOY
                         </div>
                         <div className="text-xs text-light-muted dark:text-dark-muted">
-                          Passo Gardena Sector • All 5 Transmitters Broadcasting at 10Hz
+                          Nandi Hills climb • All 5 riders sharing live location
                         </div>
                       </div>
                     </div>
@@ -276,7 +224,7 @@ export const LiveRideSpotlight: React.FC = () => {
                         800 <span className="text-sm font-semibold text-light-muted dark:text-dark-muted">meters</span>
                       </div>
                       <div className="text-xs text-emerald-500 font-semibold mt-1">
-                        Optimal convoy spacing for hairpins
+                        Group is riding close together
                       </div>
                     </div>
 
@@ -288,19 +236,19 @@ export const LiveRideSpotlight: React.FC = () => {
                         350 <span className="text-sm font-semibold text-light-muted dark:text-dark-muted">meters tailing</span>
                       </div>
                       <div className="text-xs text-light-muted dark:text-dark-muted font-medium mt-1">
-                        Raptor pace matched with rear sweeper
+                        Safety car is right behind the sweeper
                       </div>
                     </div>
 
                     <div className="p-4 rounded-2xl bg-light-input dark:bg-dark-surface border border-light-border dark:border-dark-border">
                       <div className="text-xs text-light-muted dark:text-dark-muted font-bold uppercase mb-1">
-                        Satellite Mesh Ping
+                        Riders on the Map
                       </div>
                       <div className="font-montserrat font-black text-2xl text-light-text dark:text-dark-text">
-                        18 <span className="text-sm font-semibold text-light-muted dark:text-dark-muted">ms</span>
+                        5 <span className="text-sm font-semibold text-light-muted dark:text-dark-muted">of 5</span>
                       </div>
                       <div className="text-xs text-brand-amber font-semibold mt-1">
-                        Offline peer-to-peer relay enabled
+                        Everyone checked in and sharing location
                       </div>
                     </div>
 
@@ -316,18 +264,22 @@ export const LiveRideSpotlight: React.FC = () => {
                       {/* Trail Line */}
                       <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-emerald-500 via-brand-blue to-amber-500 rounded" />
                       
-                      {LOBBY_RIDERS.map((r) => (
+                      {[
+                        { id: 'scout', label: 'Scout', color: '#EBC307' },
+                        { id: 'lead', label: 'Lead', color: '#4B70F5' },
+                        { id: 'you', label: 'You', color: '#F0535C' },
+                        { id: 'sweeper', label: 'Sweeper', color: '#DB1FFF' },
+                        { id: 'car', label: 'Safety Car', color: '#10B981' },
+                      ].map((r) => (
                         <div key={r.id} className="relative z-10 flex flex-col items-center">
-                          <img 
-                            src={r.avatar} 
-                            alt={r.name} 
-                            className="w-10 h-10 rounded-full border-2 border-white dark:border-dark-bg shadow-md object-cover"
-                          />
+                          <div
+                            className="w-10 h-10 rounded-full border-2 border-white dark:border-dark-bg shadow-md flex items-center justify-center"
+                            style={{ backgroundColor: r.color }}
+                          >
+                            {r.id === 'car' ? <Truck className="w-4 h-4 text-white" /> : <Users className="w-4 h-4 text-white" />}
+                          </div>
                           <span className="font-bold text-[11px] text-light-text dark:text-dark-text mt-1.5 whitespace-nowrap">
-                            {r.name.split(' ')[0]}
-                          </span>
-                          <span className="text-[9px] font-mono font-bold text-light-muted dark:text-dark-muted">
-                            {r.speedKmh} km/h
+                            {r.label}
                           </span>
                         </div>
                       ))}
@@ -350,15 +302,15 @@ export const LiveRideSpotlight: React.FC = () => {
               </div>
 
               <div className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-black uppercase tracking-wider mb-2">
-                Industry First Feature
+                Safety Car
               </div>
 
               <h3 className="font-montserrat font-black text-xl text-light-text dark:text-dark-text mb-2">
-                Support Vehicle Tagging
+                Add a Safety Vehicle
               </h3>
 
               <p className="text-xs text-light-muted dark:text-dark-muted leading-relaxed mb-4">
-                Assign four-wheeled chase trucks, vans, and family support vehicles directly into your motorcycle convoy with specialized dashboard views.
+                Mark that a ride needs a safety vehicle and add a car or support van to the convoy, so every rider can see where it is.
               </p>
 
               <div className="space-y-3 pt-3 border-t border-light-border dark:border-dark-border">
@@ -367,8 +319,8 @@ export const LiveRideSpotlight: React.FC = () => {
                     <CheckCircle className="w-3 h-3 text-emerald-500" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-xs text-light-text dark:text-dark-text">Hydraulic Recovery Ramp</h5>
-                    <p className="text-[11px] text-light-muted dark:text-dark-muted">Quick loading for mechanical breakdowns or punctured bikes.</p>
+                    <h5 className="font-bold text-xs text-light-text dark:text-dark-text">Riders Can Offer Their Car</h5>
+                    <p className="text-[11px] text-light-muted dark:text-dark-muted">Anyone on the ride can offer a car from their garage. The host confirms it.</p>
                   </div>
                 </div>
 
@@ -377,8 +329,8 @@ export const LiveRideSpotlight: React.FC = () => {
                     <CheckCircle className="w-3 h-3 text-emerald-500" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-xs text-light-text dark:text-dark-text">Spare Fuel & Toolbox Registry</h5>
-                    <p className="text-[11px] text-light-muted dark:text-dark-muted">Riders can see remaining reserve fuel and spare parts on the fly.</p>
+                    <h5 className="font-bold text-xs text-light-text dark:text-dark-text">Bikes and Cars in One Garage</h5>
+                    <p className="text-[11px] text-light-muted dark:text-dark-muted">Keep cars next to your bikes, ready to tag on any ride.</p>
                   </div>
                 </div>
 
@@ -387,14 +339,14 @@ export const LiveRideSpotlight: React.FC = () => {
                     <CheckCircle className="w-3 h-3 text-emerald-500" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-xs text-light-text dark:text-dark-text">Automated SOS Rerouting</h5>
-                    <p className="text-[11px] text-light-muted dark:text-dark-muted">Instant GPS lock directly to any distressed motorcycle in the convoy.</p>
+                    <h5 className="font-bold text-xs text-light-text dark:text-dark-text">SOS Location Shared</h5>
+                    <p className="text-[11px] text-light-muted dark:text-dark-muted">An SOS shows the rider's location to the whole convoy, including the safety car.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Offline Satellite Mesh Relay Card */}
+            {/* Arrival alerts card */}
             <div className="glass-card rounded-3xl p-6 border border-light-border dark:border-dark-border shadow-xl">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-brand-blue/15 text-brand-blue flex items-center justify-center">
@@ -402,16 +354,16 @@ export const LiveRideSpotlight: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-montserrat font-bold text-sm text-light-text dark:text-dark-text">
-                    Zero-Cellular Mesh Relay
+                    Arrival Alerts
                   </h4>
                   <div className="text-[11px] text-light-muted dark:text-dark-muted">
-                    No signal? No problem.
+                    Know when the group has arrived.
                   </div>
                 </div>
               </div>
 
               <p className="text-xs text-light-muted dark:text-dark-muted leading-relaxed">
-                When canyon passes lose 4G/5G, Bikers hops packet telemetry peer-to-peer between phone Bluetooth and Wi-Fi Direct antennas across all bikes in a 2km radius.
+                When riders reach the destination, Bikers notifies the convoy. The host can then explore more stops, head back home together, or end the ride and see the summary.
               </p>
             </div>
 

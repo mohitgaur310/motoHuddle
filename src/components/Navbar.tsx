@@ -17,10 +17,10 @@ import {
 
 interface NavbarProps {
   onOpenDownload: () => void;
-  onOpenPublicRides: () => void;
+  onSeeFeatures: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenDownload, onOpenPublicRides }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenDownload, onSeeFeatures }) => {
   const { toggleTheme, isDark } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -88,12 +88,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDownload, onOpenPublicRide
 
           {/* Right Action Group: Theme Toggle & CTAs */}
           <div className="hidden sm:flex items-center gap-3">
-            {/* Explore Public Rides Demo Button */}
+            {/* See Features Button */}
             <button
-              onClick={onOpenPublicRides}
+              onClick={onSeeFeatures}
               className="text-xs font-semibold px-3.5 py-2 rounded-xl text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-white transition-colors border border-transparent hover:border-light-border dark:hover:border-dark-border"
             >
-              Public Rides
+              Features
             </button>
 
             {/* Light / Dark Mode Toggle Switcher */}
@@ -169,12 +169,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDownload, onOpenPublicRide
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenPublicRides();
+                  onSeeFeatures();
                 }}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-light-border dark:border-dark-border font-semibold text-sm text-light-text dark:text-dark-text"
               >
                 <Compass className="w-4 h-4 text-brand-amber" />
-                <span>Explore Public Rides</span>
+                <span>See All Features</span>
               </button>
 
               <button

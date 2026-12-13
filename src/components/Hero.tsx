@@ -12,10 +12,10 @@ import { ConvoyPhoneMockup } from './ConvoyPhoneMockup';
 
 interface HeroProps {
   onOpenDownload: () => void;
-  onOpenPublicRides: () => void;
+  onSeeFeatures: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onOpenPublicRides }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onSeeFeatures }) => {
   return (
     <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden hero-radial-bg bg-topo-pattern">
       
@@ -33,10 +33,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onOpenPublicRides })
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm mb-6 animate-pulse-slow">
               <span className="w-2 h-2 rounded-full bg-brand-crimson" />
               <span className="text-xs font-bold uppercase tracking-wider text-light-text dark:text-dark-text">
-                Next-Gen Motorcycle Convoy Engine v2.4
+                The Social App for Motorcycle Group Rides
               </span>
               <span className="text-xs font-semibold px-2 py-0.2 rounded-full bg-brand-blue/15 text-brand-blue">
-                Now Live
+                iOS & Android
               </span>
             </div>
 
@@ -46,12 +46,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onOpenPublicRides })
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-crimson via-brand-purple to-brand-blue">
                 Group Ride
               </span>{' '}
-              & Solo Adventure.
+              & Weekend Escape.
             </h1>
 
             {/* Subheadline */}
             <p className="text-base sm:text-lg md:text-xl text-light-muted dark:text-dark-muted max-w-2xl leading-relaxed mb-8">
-              Plan scenic hairpin routes, coordinate convoys in real time with safety escort chase vehicle support, manage your digital garage, and connect with motorcycle communities worldwide.
+              Find your next ride, plan it with your crew, ride together on a live convoy map with safety vehicle support, and stay connected with riding communities across India.
             </p>
 
             {/* CTA Badges & Buttons */}
@@ -89,12 +89,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onOpenPublicRides })
                 </div>
               </button>
 
-              {/* Explore Public Rides Demo Button */}
+              {/* See Features Button */}
               <button
-                onClick={onOpenPublicRides}
+                onClick={onSeeFeatures}
                 className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-blue to-brand-blue-hover text-white font-montserrat font-bold text-sm tracking-wide shadow-glow-blue hover:shadow-lg transition-all hover:-translate-y-0.5"
               >
-                <span>Explore Public Rides</span>
+                <span>See All Features</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -108,8 +108,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onOpenPublicRides })
                   <Users className="w-4 h-4" />
                 </div>
                 <div className="text-left">
-                  <div className="font-montserrat font-black text-sm text-light-text dark:text-dark-text">50,000+</div>
-                  <div className="text-[11px] text-light-muted dark:text-dark-muted">Active Riders</div>
+                  <div className="font-montserrat font-black text-sm text-light-text dark:text-dark-text">Lobby → Live</div>
+                  <div className="text-[11px] text-light-muted dark:text-dark-muted">Convoy Ride Flow</div>
                 </div>
               </div>
 
@@ -118,8 +118,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onOpenPublicRides })
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div className="text-left">
-                  <div className="font-montserrat font-black text-sm text-light-text dark:text-dark-text">99.8%</div>
-                  <div className="text-[11px] text-light-muted dark:text-dark-muted">Safe Arrivals</div>
+                  <div className="font-montserrat font-black text-sm text-light-text dark:text-dark-text">1-Tap SOS</div>
+                  <div className="text-[11px] text-light-muted dark:text-dark-muted">Seen by Your Convoy</div>
                 </div>
               </div>
 
@@ -128,8 +128,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onOpenPublicRides })
                   <Radio className="w-4 h-4" />
                 </div>
                 <div className="text-left">
-                  <div className="font-montserrat font-black text-sm text-light-text dark:text-dark-text">Zero-Drop</div>
-                  <div className="text-[11px] text-light-muted dark:text-dark-muted">Mesh Telemetry</div>
+                  <div className="font-montserrat font-black text-sm text-light-text dark:text-dark-text">Live Map</div>
+                  <div className="text-[11px] text-light-muted dark:text-dark-muted">Every Rider's Pin</div>
                 </div>
               </div>
 
@@ -138,8 +138,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onOpenPublicRides })
                   <Star className="w-4 h-4 fill-current" />
                 </div>
                 <div className="text-left">
-                  <div className="font-montserrat font-black text-sm text-light-text dark:text-dark-text">4.9 / 5.0</div>
-                  <div className="text-[11px] text-light-muted dark:text-dark-muted">Rider Ratings</div>
+                  <div className="font-montserrat font-black text-sm text-light-text dark:text-dark-text">Ride Chat</div>
+                  <div className="text-[11px] text-light-muted dark:text-dark-muted">Group Chat per Trip</div>
                 </div>
               </div>
 

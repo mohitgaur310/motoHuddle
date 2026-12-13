@@ -153,3 +153,9 @@ body {
 .animate-pulse-ring {
   animation: pulse-ring 2.5s ease-in-out infinite;
 }
+
+/* Group ride journey: progress bar under the active step */
+@keyframes journey-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}

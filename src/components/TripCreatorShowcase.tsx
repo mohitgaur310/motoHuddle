@@ -71,7 +71,7 @@ export const TripCreatorShowcase: React.FC = () => {
           </div>
           <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
             Multi-Step Trip Creator.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue via-brand-purple to-brand-crimson">
+            <span className="text-brand-blue">
               From Garage to Tarmac.
             </span>
           </h2>

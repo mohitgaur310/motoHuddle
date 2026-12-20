@@ -1,22 +1,14 @@
 import React, { useState } from 'react';
-import { 
-  Wrench, 
-  Users, 
-  Heart, 
-  MessageSquare, 
-  CheckCircle, 
-  Camera,
-  UserPlus,
-  Megaphone,
-  Search,
+import {
+  Wrench,
+  Users,
+  CheckCircle,
   ChevronRight,
   Bike,
   Car
 } from 'lucide-react';
 import { GARAGE_BIKES, garageTitle, garageMeta, garageTag } from '../data/garageBikes';
-import { SOCIAL_FEATURES } from '../data/communityFeed';
-
-const SOCIAL_ICONS = { Camera, Heart, UserPlus, MessageSquare, Users, Megaphone, Search } as const;
+import { CommunityShowcase } from './CommunityShowcase';
 
 export const GarageAndCommunity: React.FC = () => {
   const [selectedBikeId, setSelectedBikeId] = useState(GARAGE_BIKES[0].id);
@@ -95,7 +87,7 @@ export const GarageAndCommunity: React.FC = () => {
             </div>
             <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
               Digital Garage.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-crimson to-brand-blue">
+              <span className="text-brand-blue">
                 Bikes & Safety Cars.
               </span>
             </h2>
@@ -206,43 +198,22 @@ export const GarageAndCommunity: React.FC = () => {
         <div id="community-feed">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
               <Users className="w-3.5 h-3.5" />
               <span>Social & Community</span>
             </div>
             <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
-              Feed, Chat &{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-crimson">
+              Feed, Stories &{' '}
+              <span className="text-brand-blue">
                 Communities.
               </span>
             </h2>
             <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-              Everything that keeps your riding crew together between rides, built right into the app.
+              Share your rides, follow riders and run your club, the same way it works in the app.
             </p>
           </div>
 
-          {/* Social Features Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SOCIAL_FEATURES.map((feature) => {
-              const Icon = SOCIAL_ICONS[feature.icon];
-              return (
-                <div
-                  key={feature.id}
-                  className="glass-card rounded-3xl p-6 border border-light-border dark:border-dark-border shadow-lg flex flex-col gap-3"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-brand-purple/15 text-brand-purple flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-montserrat font-bold text-base text-light-text dark:text-dark-text">
-                    {feature.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-light-muted dark:text-dark-muted leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <CommunityShowcase />
 
         </div>
 

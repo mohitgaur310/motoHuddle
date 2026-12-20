@@ -17,7 +17,7 @@ export const ThemeComparison: React.FC = () => {
           </div>
           <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
             Made for Midday Sun &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-amber via-brand-crimson to-brand-purple">
+            <span className="text-brand-blue">
               Night Rides.
             </span>
           </h2>

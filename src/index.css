@@ -159,3 +159,12 @@ body {
   from { width: 0%; }
   to { width: 100%; }
 }
+
+/* Hide the scrollbar but keep the element scrollable (touch, trackpad, wheel). */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

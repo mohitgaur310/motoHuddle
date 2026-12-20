@@ -43,7 +43,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onSeeFeatures }) => 
             {/* Main Headline */}
             <h1 className="font-montserrat font-black text-4xl sm:text-5xl md:text-6xl tracking-tight text-light-text dark:text-dark-text leading-[1.08] mb-6">
               The Ultimate Co-Pilot for Every{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-crimson via-brand-purple to-brand-blue">
+              <span className="text-brand-blue">
                 Group Ride
               </span>{' '}
               & Weekend Escape.

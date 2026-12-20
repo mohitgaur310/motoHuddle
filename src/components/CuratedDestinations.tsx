@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Compass, MapPin, Clock, Eye, Star, Mountain, RefreshCw, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Compass, MapPin, Clock, Eye, Star, Mountain, RefreshCw, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   fetchCategoryItems,
   fetchContentCategories,
@@ -38,6 +38,87 @@ const CardSkeleton: React.FC = () => (
   </div>
 );
 
+// Fade the row out on a side only when there are more cards hidden that way,
+// so cards scrolling off the edge don't look cut.
+const EDGE_FADE = '72px';
+const edgeFade = (left: boolean, right: boolean): React.CSSProperties => {
+  if (!left && !right) return {};
+  const mask = `linear-gradient(to right, ${left ? `transparent, #000 ${EDGE_FADE}` : '#000'}, ${
+    right ? `#000 calc(100% - ${EDGE_FADE}), transparent` : '#000'
+  })`;
+  return { maskImage: mask, WebkitMaskImage: mask };
+};
+
+const PlaceCard: React.FC<{ item: ContentItem; onDetails: (item: ContentItem) => void }> = ({ item, onDetails }) => {
+  const { summary } = splitDescription(item.description);
+  return (
+    <div className="glass-card w-full rounded-3xl overflow-hidden border border-light-border dark:border-dark-border !shadow-[0_10px_30px_-12px_rgba(15,23,42,0.16)] hover:!shadow-[0_18px_40px_-16px_rgba(15,23,42,0.24)] transition-all duration-300 flex flex-col group">
+      <div className="relative h-56 overflow-hidden bg-light-input dark:bg-dark-surfaceAlt">
+        {item.image ? (
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-light-muted dark:text-dark-muted">
+            <Mountain className="w-10 h-10" />
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+        {item.difficultyLevel && (
+          <div className={`absolute top-3 left-3 px-3 py-1 rounded-full backdrop-blur-md font-bold text-[10px] uppercase tracking-wider ${difficultyClass(item.difficultyLevel)}`}>
+            {item.difficultyLevel}
+          </div>
+        )}
+
+        {typeof item.ratings === 'number' && item.ratings > 0 && (
+          <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full backdrop-blur-md bg-black/60 text-white font-montserrat font-black text-xs">
+            <Star className="w-3.5 h-3.5 fill-current text-brand-amber" />
+            <span>{item.ratings.toFixed(1)}</span>
+          </div>
+        )}
+
+        <div className="absolute bottom-3 left-3 right-3">
+          <h3 className="font-montserrat font-bold text-lg text-white leading-tight">{item.title}</h3>
+        </div>
+      </div>
+
+      <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+        {summary && (
+          <p className="text-xs text-light-muted dark:text-dark-muted line-clamp-2 leading-relaxed">{summary}</p>
+        )}
+
+        {item.recommendedDuration && (
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-light-text dark:text-dark-text">
+            <Clock className="w-3.5 h-3.5 text-brand-amber" />
+            <span>Recommended: {item.recommendedDuration}</span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-2 gap-2 pt-2">
+          <button
+            onClick={() => onDetails(item)}
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-light-border dark:border-dark-border text-xs font-bold text-light-text dark:text-dark-text hover:border-brand-blue transition-colors"
+          >
+            <Eye className="w-3.5 h-3.5" />
+            <span>Details</span>
+          </button>
+          <button
+            onClick={() => openInMaps(item)}
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-sm bg-brand-blue hover:bg-brand-blue-hover text-white"
+          >
+            <MapPin className="w-3.5 h-3.5" />
+            <span>Open in Maps</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const CuratedDestinations: React.FC = () => {
   const [categories, setCategories] = useState<ContentCategory[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -47,6 +128,9 @@ export const CuratedDestinations: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [activeItem, setActiveItem] = useState<ContentItem | null>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   // Load categories once (and on retry).
   useEffect(() => {
@@ -111,6 +195,34 @@ export const CuratedDestinations: React.FC = () => {
 
   const retry = useCallback(() => setReloadKey(k => k + 1), []);
 
+  // Enable or grey out the arrow buttons depending on where the row is scrolled.
+  const updateArrows = useCallback(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    setCanScrollLeft(row.scrollLeft > 4);
+    setCanScrollRight(row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+  }, []);
+
+  // When a category's cards appear, start at the first card and re-check the
+  // arrows; also re-check when the window size changes.
+  useEffect(() => {
+    const row = rowRef.current;
+    if (row) row.scrollLeft = 0;
+    const frame = requestAnimationFrame(updateArrows);
+    window.addEventListener('resize', updateArrows);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', updateArrows);
+    };
+  }, [selectedId, loading, error, itemsByCategory, updateArrows]);
+
+  // Move the row by roughly one screen of cards.
+  const scrollRow = (direction: 1 | -1) => {
+    const row = rowRef.current;
+    if (!row) return;
+    row.scrollBy({ left: direction * row.clientWidth * 0.85, behavior: 'smooth' });
+  };
+
   const items = selectedId ? itemsByCategory[selectedId] ?? [] : [];
   const selectedCategory = categories.find(c => c.categoryId === selectedId);
 
@@ -127,7 +239,7 @@ export const CuratedDestinations: React.FC = () => {
             </div>
             <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text">
               Popular Places{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-amber to-brand-crimson">
+              <span className="text-brand-blue">
                 to Ride To.
               </span>
             </h2>
@@ -181,91 +293,50 @@ export const CuratedDestinations: React.FC = () => {
                 Waking up the server, this can take up to a minute the first time…
               </p>
             )}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[0, 1, 2].map(i => <CardSkeleton key={i} />)}
+            <div className="flex gap-6 overflow-hidden py-4">
+              {[0, 1, 2, 3].map(i => (
+                <div key={i} className="w-[300px] sm:w-[340px] shrink-0">
+                  <CardSkeleton />
+                </div>
+              ))}
             </div>
           </>
         )}
 
-        {/* Cards Grid */}
-        {!loading && !error && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {items.map(item => {
-              const { summary } = splitDescription(item.description);
-              return (
-                <div
-                  key={item.contentId}
-                  className="glass-card rounded-3xl overflow-hidden border border-light-border dark:border-dark-border shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col group"
-                >
-                  <div className="relative h-56 overflow-hidden bg-light-input dark:bg-dark-surfaceAlt">
-                    {item.image ? (
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-light-muted dark:text-dark-muted">
-                        <Mountain className="w-10 h-10" />
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-                    {item.difficultyLevel && (
-                      <div className={`absolute top-3 left-3 px-3 py-1 rounded-full backdrop-blur-md font-bold text-[10px] uppercase tracking-wider ${difficultyClass(item.difficultyLevel)}`}>
-                        {item.difficultyLevel}
-                      </div>
-                    )}
-
-                    {typeof item.ratings === 'number' && item.ratings > 0 && (
-                      <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full backdrop-blur-md bg-black/60 text-white font-montserrat font-black text-xs">
-                        <Star className="w-3.5 h-3.5 fill-current text-brand-amber" />
-                        <span>{item.ratings.toFixed(1)}</span>
-                      </div>
-                    )}
-
-                    <div className="absolute bottom-3 left-3 right-3">
-                      <h3 className="font-montserrat font-bold text-lg text-white leading-tight">{item.title}</h3>
-                    </div>
-                  </div>
-
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                    {summary && (
-                      <p className="text-xs text-light-muted dark:text-dark-muted line-clamp-2 leading-relaxed">{summary}</p>
-                    )}
-
-                    {item.recommendedDuration && (
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-light-text dark:text-dark-text">
-                        <Clock className="w-3.5 h-3.5 text-brand-amber" />
-                        <span>Recommended: {item.recommendedDuration}</span>
-                      </div>
-                    )}
-
-                    <div className="grid grid-cols-2 gap-2 pt-2">
-                      <button
-                        onClick={() => setActiveItem(item)}
-                        className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-light-border dark:border-dark-border text-xs font-bold text-light-text dark:text-dark-text hover:border-brand-blue transition-colors"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Details</span>
-                      </button>
-                      <button
-                        onClick={() => openInMaps(item)}
-                        className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-sm bg-brand-blue hover:bg-brand-blue-hover text-white"
-                      >
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>Open in Maps</span>
-                      </button>
-                    </div>
-                  </div>
+        {/* Scrollable Cards Row */}
+        {!loading && !error && items.length > 0 && (
+          <div className="relative">
+            <div
+              ref={rowRef}
+              onScroll={updateArrows}
+              style={edgeFade(canScrollLeft, canScrollRight)}
+              className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 scroll-px-4 sm:scroll-px-6 lg:scroll-px-8 pt-4 pb-14 -mb-10"
+            >
+              {items.map(item => (
+                <div key={item.contentId} className="w-[85%] sm:w-[340px] shrink-0 snap-start flex">
+                  <PlaceCard item={item} onDetails={setActiveItem} />
                 </div>
-              );
-            })}
-            {items.length === 0 && (
-              <p className="col-span-full text-center text-sm text-light-muted dark:text-dark-muted">No places in this category yet.</p>
-            )}
+              ))}
+            </div>
+
+            {[
+              { dir: -1 as const, enabled: canScrollLeft, Icon: ChevronLeft, label: 'Scroll places left', side: 'left-0 -translate-x-1/2' },
+              { dir: 1 as const, enabled: canScrollRight, Icon: ChevronRight, label: 'Scroll places right', side: 'right-0 translate-x-1/2' },
+            ].map(({ dir, enabled, Icon, label, side }) => (
+              <button
+                key={dir}
+                onClick={() => scrollRow(dir)}
+                disabled={!enabled}
+                aria-label={label}
+                className={`hidden sm:flex absolute top-1/2 -translate-y-1/2 ${side} z-10 w-11 h-11 items-center justify-center rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-text dark:text-dark-text shadow-lg transition-all hover:border-brand-blue hover:text-brand-blue disabled:opacity-0 disabled:pointer-events-none`}
+              >
+                <Icon className="w-5 h-5" />
+              </button>
+            ))}
           </div>
+        )}
+        {!loading && !error && items.length === 0 && (
+          <p className="text-center text-sm text-light-muted dark:text-dark-muted">No places in this category yet.</p>
         )}
 
         {/* Details Popup */}

@@ -1,50 +1,51 @@
 // Feature descriptions for the marketing site. No rider names, profiles or personal data.
 
-export type SocialFeatureIcon = 'Camera' | 'Heart' | 'UserPlus' | 'MessageSquare' | 'Users' | 'Megaphone' | 'Search';
+/** The three app screens shown in the Social & Community phone mockup. */
+export type SocialScreenId = 'feed' | 'communities' | 'community';
 
-export interface SocialFeature {
-  id: string;
-  icon: SocialFeatureIcon;
+export interface SocialScreen {
+  id: SocialScreenId;
+  label: string;
   title: string;
   description: string;
+  points: string[];
 }
 
-export const SOCIAL_FEATURES: SocialFeature[] = [
+export const SOCIAL_SCREENS: SocialScreen[] = [
   {
     id: 'feed',
-    icon: 'Camera',
-    title: 'Ride Feed & Stories',
-    description: 'Post photos from your rides and share stories with the riders who follow you.',
-  },
-  {
-    id: 'engage',
-    icon: 'Heart',
-    title: 'Likes & Comments',
-    description: 'React to posts and reply in threaded comments to keep the conversation going.',
-  },
-  {
-    id: 'follow',
-    icon: 'UserPlus',
-    title: 'Follow Riders',
-    description: 'Follow riders you meet on the road and get suggestions for people to ride with.',
-  },
-  {
-    id: 'chat',
-    icon: 'MessageSquare',
-    title: 'Trip Group Chat',
-    description: 'Every ride gets its own group chat, plus private messages with any rider.',
+    label: 'Feed',
+    title: 'Ride feed & stories',
+    description: 'Photos and stories from the riders you follow and the communities you are in, all in one feed.',
+    points: [
+      'Share up to five photos in a post, tagged with where you rode',
+      'Post a story; the ring turns grey once you have seen it',
+      'Like posts, comment and reply in threads',
+      'Search for riders and follow the ones you meet on the road',
+    ],
   },
   {
     id: 'communities',
-    icon: 'Users',
-    title: 'Riding Communities',
-    description: 'Create or join clubs with roles, member invites and community-only rides.',
+    label: 'Communities',
+    title: 'Find your riding crew',
+    description: 'Keep your clubs in one row and discover new ones to join.',
+    points: [
+      'My Communities shows every club you own, run or have joined',
+      'Create your own community in a few taps',
+      'Explore communities by name and join with one tap',
+    ],
   },
   {
-    id: 'announcements',
-    icon: 'Megaphone',
-    title: 'Announcements',
-    description: 'Club admins can pin announcements so members never miss the next ride.',
+    id: 'community',
+    label: 'Community page',
+    title: 'Everything your club needs',
+    description: 'Each community has its own page for posts, rides, members and pinned announcements.',
+    points: [
+      'Admins pin announcements for ride updates, route changes and events',
+      'Plan a ride for the community straight from its page',
+      'Posts, Rides, Members and About tabs keep it organised',
+      'Invite riders and make trusted members admins',
+    ],
   },
 ];
 

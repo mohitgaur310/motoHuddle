@@ -68,9 +68,6 @@ export const ThemeComparison: React.FC = () => {
                   Light Mode
                 </h4>
               </div>
-              <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white text-slate-800 shadow-sm border border-slate-200">
-                #F3F4F6
-              </span>
             </div>
 
             <p className="text-xs text-[#64748B] mb-6 leading-relaxed">
@@ -115,9 +112,6 @@ export const ThemeComparison: React.FC = () => {
                   Dark Mode
                 </h4>
               </div>
-              <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#202020] text-purple-300 border border-white/10">
-                #111315
-              </span>
             </div>
 
             <p className="text-xs text-[#A4A4A4] mb-6 leading-relaxed">

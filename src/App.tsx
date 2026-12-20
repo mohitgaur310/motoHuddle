@@ -3,7 +3,6 @@ import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { LiveRideSpotlight } from './components/LiveRideSpotlight';
-import { TripCreatorShowcase } from './components/TripCreatorShowcase';
 import { CuratedDestinations } from './components/CuratedDestinations';
 import { GarageAndCommunity } from './components/GarageAndCommunity';
 import { ThemeComparison } from './components/ThemeComparison';
@@ -35,16 +34,13 @@ export const AppContent: React.FC = () => {
         {/* 2. Live Ride & Safety Escort Spotlight (HostRideLobby & RideLive) */}
         <LiveRideSpotlight />
 
-        {/* 3. Multi-Step Trip Creator Showcase */}
-        <TripCreatorShowcase />
-
-        {/* 4. Curated Categories & Popular Scenic Destinations */}
+        {/* 3. Curated Categories & Popular Scenic Destinations */}
         <CuratedDestinations />
 
-        {/* 5. Digital Garage, Metric Counters & Rider Community Feed */}
+        {/* 4. Digital Garage, Metric Counters & Rider Community Feed */}
         <GarageAndCommunity />
 
-        {/* 6. Dedicated Dual Ergonomic Theme Switcher Showcase Card */}
+        {/* 5. Dedicated Dual Ergonomic Theme Switcher Showcase Card */}
         <ThemeComparison />
       </main>
 

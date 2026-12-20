@@ -190,9 +190,9 @@ export const LiveRideSpotlight: React.FC = () => {
               ))}
             </div>
 
-            <div className="relative w-[300px] sm:w-[320px] rounded-[44px] p-3 bg-zinc-900 border-4 border-zinc-800 shadow-2xl">
+            <div className="relative w-[280px] rounded-[44px] p-3 bg-zinc-900 border-4 border-zinc-800 shadow-2xl">
               <div className="absolute top-5 left-1/2 -translate-x-1/2 z-20 w-24 h-5 bg-black rounded-full" />
-              <div className="relative h-[600px] rounded-[34px] overflow-hidden bg-[#111315] pt-9">
+              <div className="relative h-[560px] rounded-[34px] overflow-hidden bg-[#111315] pt-9">
                 <div className="relative h-full">
                   {([1, 2, 3, 4, 5] as StepId[]).map(id => (
                     <PhoneScreen key={id} step={id} active={id === activeStep} />

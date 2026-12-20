@@ -37,7 +37,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDownload, onSeeFeatures })
 
   const navLinks = [
     { label: 'Live Convoy', href: '#live-ride', icon: Navigation },
-    { label: 'Trip Planner', href: '#trip-planner', icon: Compass },
     { label: 'Places', href: '#scenic-routes', icon: Compass },
     { label: 'Digital Garage', href: '#digital-garage', icon: Wrench },
     { label: 'Safety Escort', href: '#safety-escort', icon: ShieldCheck },

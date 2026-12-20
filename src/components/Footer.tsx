@@ -86,7 +86,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
               <li><a href="#live-ride" className="hover:text-brand-blue transition-colors">RideLive Convoy Radar</a></li>
               <li><a href="#live-ride" className="hover:text-brand-blue transition-colors">HostRideLobby Muster</a></li>
               <li><a href="#safety-escort" className="hover:text-brand-blue transition-colors">Safety Vehicles</a></li>
-              <li><a href="#trip-planner" className="hover:text-brand-blue transition-colors">Trip Planner</a></li>
               <li><a href="#digital-garage" className="hover:text-brand-blue transition-colors">Digital Garage</a></li>
               <li><a href="#scenic-routes" className="hover:text-brand-blue transition-colors">Popular Routes</a></li>
             </ul>

@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDownload }) => {
               <img src={logo} alt="MotoHuddle logo" className="shrink-0 h-11 w-auto object-contain" />
               <div>
                 <span className="font-montserrat font-black text-2xl tracking-tight leading-none text-light-text dark:text-white">
-                  MOTO<span className="text-brand-crimson">HUDDLE</span>
+                  MOTO<span className="text-brand-blue">HUDDLE</span>
                 </span>
                 <div className="text-[10px] uppercase font-bold tracking-widest text-brand-blue dark:text-dark-secondary">
                   GROUP RIDES, TOGETHER

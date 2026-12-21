@@ -31,7 +31,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onSeeFeatures }) => 
             
             {/* Version / Launch Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-sm mb-6 animate-pulse-slow">
-              <span className="w-2 h-2 rounded-full bg-brand-crimson" />
+              <span className="w-2 h-2 rounded-full bg-brand-blue" />
               <span className="text-xs font-bold uppercase tracking-wider text-light-text dark:text-dark-text">
                 The Social App for Motorcycle Group Rides
               </span>
@@ -114,7 +114,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onSeeFeatures }) => 
               </div>
 
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-brand-crimson/15 flex items-center justify-center text-brand-crimson">
+                <div className="w-8 h-8 rounded-lg bg-brand-blue/15 flex items-center justify-center text-brand-blue">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div className="text-left">

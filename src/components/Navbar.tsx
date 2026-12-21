@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDownload, onSeeFeatures })
             />
             <div className="flex flex-col">
               <span className="font-montserrat font-black text-xl xl:text-2xl tracking-tight leading-none whitespace-nowrap text-light-text dark:text-dark-text">
-                MOTO<span className="text-brand-crimson">HUDDLE</span>
+                MOTO<span className="text-brand-blue">HUDDLE</span>
               </span>
               <span className="text-[10px] uppercase font-bold tracking-widest whitespace-nowrap text-brand-blue dark:text-dark-secondary">
                 GROUP RIDES, TOGETHER

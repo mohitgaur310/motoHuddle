@@ -139,7 +139,7 @@ export const PublicRidesDrawer: React.FC<PublicRidesDrawerProps> = ({ isOpen, on
                       <span className="text-[10px] font-bold uppercase tracking-wider text-brand-blue">
                         {ride.host}
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-crimson/10 text-brand-crimson">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-blue/10 text-brand-blue">
                         {ride.pace}
                       </span>
                     </div>

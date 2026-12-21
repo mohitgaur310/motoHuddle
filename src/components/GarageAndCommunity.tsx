@@ -38,7 +38,7 @@ export const GarageAndCommunity: React.FC = () => {
               </div>
 
               <div className="pt-4 md:pt-0">
-                <div className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-brand-crimson tracking-tight">
+                <div className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-brand-blue tracking-tight">
                   Live
                 </div>
                 <div className="text-xs uppercase font-bold text-light-muted dark:text-dark-muted mt-2 tracking-wider">
@@ -81,7 +81,7 @@ export const GarageAndCommunity: React.FC = () => {
         <div className="mb-24">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-crimson/10 text-brand-crimson text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
               <Wrench className="w-3.5 h-3.5" />
               <span>Your Garage</span>
             </div>

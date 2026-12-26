@@ -28,6 +28,16 @@
   --glass-bg: rgba(255, 255, 255, 0.85);
   --glass-border: rgba(229, 231, 235, 0.8);
   --hero-gradient: radial-gradient(circle at 50% 0%, #EAF2FF 0%, #F3F4F6 45%);
+
+  /* Mobile layout */
+  --m-page: #F3F4F6;
+  --m-raised: #F9FAFB;
+  --m-surface: #FFFFFF;
+  --m-selected: #F0F4FF;
+  --m-tint: #E7EDFF;
+  --m-ink: #0F172A;
+  --m-muted: #52637A;
+  --m-line: #E1E6EE;
 }
 
 [data-theme="dark"],
@@ -49,6 +59,16 @@
   --glass-bg: rgba(32, 32, 32, 0.75);
   --glass-border: rgba(255, 255, 255, 0.12);
   --hero-gradient: radial-gradient(circle at 50% 0%, #1A1F2C 0%, #111315 50%);
+
+  /* Mobile layout */
+  --m-page: #111315;
+  --m-raised: #16181B;
+  --m-surface: #202020;
+  --m-selected: #232A3B;
+  --m-tint: #1F2A44;
+  --m-ink: #FFFFFF;
+  --m-muted: #B4BECB;
+  --m-line: #353940;
 }
 
 html {

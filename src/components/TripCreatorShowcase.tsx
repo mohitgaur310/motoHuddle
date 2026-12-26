@@ -76,7 +76,7 @@ export const TripCreatorShowcase: React.FC = () => {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-            Test the exact 5-step trip generation workflow found inside the Bikers mobile app. Build routes, dial in fuel waypoints, tag safety escort vehicles, and generate instant lobby codes.
+            Test the exact 5-step trip generation workflow found inside the MotoHuddle mobile app. Build routes, dial in fuel waypoints, tag safety escort vehicles, and generate instant lobby codes.
           </p>
         </div>
 

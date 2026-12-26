@@ -10,47 +10,59 @@ import { ThemeComparison } from './components/ThemeComparison';
 import { DownloadModal } from './components/DownloadModal';
 import { PublicRidesDrawer } from './components/PublicRidesDrawer';
 import { Footer } from './components/Footer';
+import { MobileSite } from './components/mobile/MobileSite';
+import { useIsMobile } from './hooks/useIsMobile';
 
 export const AppContent: React.FC = () => {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [publicRidesOpen, setPublicRidesOpen] = useState(false);
+  const isMobile = useIsMobile();
 
   return (
     <div className="min-h-screen flex flex-col transition-colors duration-300">
-      {/* Sticky Blurred Glass Navigation */}
-      <Navbar 
-        onOpenDownload={() => setDownloadModalOpen(true)}
-        onOpenPublicRides={() => setPublicRidesOpen(true)}
-      />
-
-      {/* Main Marketing Content Flow */}
-      <main className="flex-1">
-        {/* 1. Hero Section with Interactive Phone Mockup */}
-        <Hero 
+      {isMobile ? (
+        <MobileSite
           onOpenDownload={() => setDownloadModalOpen(true)}
           onOpenPublicRides={() => setPublicRidesOpen(true)}
         />
+      ) : (
+        <>
+          {/* Sticky Blurred Glass Navigation */}
+          <Navbar 
+            onOpenDownload={() => setDownloadModalOpen(true)}
+            onOpenPublicRides={() => setPublicRidesOpen(true)}
+          />
 
-        {/* 2. Live Ride & Safety Escort Spotlight (HostRideLobby & RideLive) */}
-        <LiveRideSpotlight />
+          {/* Main Marketing Content Flow */}
+          <main className="flex-1">
+            {/* 1. Hero Section with Interactive Phone Mockup */}
+            <Hero 
+              onOpenDownload={() => setDownloadModalOpen(true)}
+              onOpenPublicRides={() => setPublicRidesOpen(true)}
+            />
 
-        {/* 3. Multi-Step Trip Creator Showcase */}
-        <TripCreatorShowcase />
+            {/* 2. Live Ride & Safety Escort Spotlight (HostRideLobby & RideLive) */}
+            <LiveRideSpotlight />
 
-        {/* 4. Curated Categories & Popular Scenic Destinations */}
-        <CuratedDestinations />
+            {/* 3. Multi-Step Trip Creator Showcase */}
+            <TripCreatorShowcase />
 
-        {/* 5. Digital Garage, Metric Counters & Rider Community Feed */}
-        <GarageAndCommunity />
+            {/* 4. Curated Categories & Popular Scenic Destinations */}
+            <CuratedDestinations />
 
-        {/* 6. Dedicated Dual Ergonomic Theme Switcher Showcase Card */}
-        <ThemeComparison />
-      </main>
+            {/* 5. Digital Garage, Metric Counters & Rider Community Feed */}
+            <GarageAndCommunity />
 
-      {/* Comprehensive Footer */}
-      <Footer 
-        onOpenDownload={() => setDownloadModalOpen(true)}
-      />
+            {/* 6. Dedicated Dual Ergonomic Theme Switcher Showcase Card */}
+            <ThemeComparison />
+          </main>
+
+          {/* Comprehensive Footer */}
+          <Footer 
+            onOpenDownload={() => setDownloadModalOpen(true)}
+          />
+        </>
+      )}
 
       {/* Interactive Modals */}
       <DownloadModal 

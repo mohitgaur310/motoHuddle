@@ -22,7 +22,7 @@ export const ThemeComparison: React.FC = () => {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-            Motorcyclists face extreme lighting shifts: blazing direct sun on handlebar phone mounts, followed by pitch-black mountain passes. Bikers shifts seamlessly to safeguard rider focus.
+            Motorcyclists face extreme lighting shifts: blazing direct sun on handlebar phone mounts, followed by pitch-black mountain passes. MotoHuddle shifts seamlessly to safeguard rider focus.
           </p>
         </div>
 

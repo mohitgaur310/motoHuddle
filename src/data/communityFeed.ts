@@ -89,7 +89,7 @@ export const COMMUNITY_POSTS: CommunityPost[] = [
     avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80',
     bike: 'Royal Enfield Himalayan 450',
     timeAgo: '5 hours ago',
-    content: 'Big shoutout to our Safety Escort vehicle driver Mateo today! A rider punctured on a remote mountain gravel sector, and the chase truck pulled up in under 3 minutes with plug kit and CO2 canisters. Bikers convoy feature is a lifesaver!',
+    content: 'Big shoutout to our Safety Escort vehicle driver Mateo today! A rider punctured on a remote mountain gravel sector, and the chase truck pulled up in under 3 minutes with plug kit and CO2 canisters. MotoHuddle convoy feature is a lifesaver!',
     likes: 512,
     comments: 48,
   },
@@ -100,7 +100,7 @@ export const COMMUNITY_POSTS: CommunityPost[] = [
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
     bike: 'Yamaha MT-09 SP',
     timeAgo: '1 day ago',
-    content: 'Night tour through Hakone Skyline! The Bikers Dark Mode HUD is effortlessly readable with night-adapted vision. Zero glare, crisp GPS waypoint pings.',
+    content: 'Night tour through Hakone Skyline! The MotoHuddle Dark Mode HUD is effortlessly readable with night-adapted vision. Zero glare, crisp GPS waypoint pings.',
     image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80',
     gpxStats: {
       distance: '88.3 km',

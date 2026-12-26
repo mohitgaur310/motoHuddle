@@ -25,6 +25,17 @@ export default {
             magenta: '#DB1FFF',
           },
         },
+        // Mobile layout tokens, themed through CSS variables in index.css
+        m: {
+          page: 'var(--m-page)',
+          raised: 'var(--m-raised)',
+          surface: 'var(--m-surface)',
+          selected: 'var(--m-selected)',
+          tint: 'var(--m-tint)',
+          ink: 'var(--m-ink)',
+          muted: 'var(--m-muted)',
+          line: 'var(--m-line)',
+        },
         light: {
           bg: '#F3F4F6',
           surface: '#FFFFFF',

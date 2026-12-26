@@ -34,7 +34,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="glass-card rounded-3xl p-6 sm:p-8 max-w-xl w-full border border-light-border dark:border-dark-border shadow-2xl relative"
+        className="glass-card rounded-3xl p-6 sm:p-8 max-w-xl w-full max-h-[90dvh] overflow-y-auto border border-light-border dark:border-dark-border shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -53,7 +53,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
             <span>Universal App Download</span>
           </div>
           <h3 className="font-montserrat font-black text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-            Get Bikers On Your Device
+            Get MotoHuddle On Your Device
           </h3>
           <p className="text-xs sm:text-sm text-light-muted dark:text-dark-muted mt-1">
             Scan the QR code with your smartphone camera or download directly from the app store.
@@ -149,7 +149,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
               placeholder="+1 (555) 000-0000"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
-              className="flex-1 px-4 py-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-input dark:bg-dark-surface text-light-text dark:text-dark-text text-xs font-semibold focus:outline-none focus:border-brand-blue"
+              className="min-w-0 flex-1 px-4 py-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-input dark:bg-dark-surface text-light-text dark:text-dark-text text-xs font-semibold focus:outline-none focus:border-brand-blue"
             />
             <button
               type="submit"

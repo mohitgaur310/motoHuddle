@@ -26,7 +26,7 @@ export const CuratedDestinations: React.FC = () => {
   const handleDownloadGpx = (route: RouteDestination) => {
     // Generate simulated GPX XML download
     const gpxData = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Bikers App - https://bikersapp.com">
+<gpx version="1.1" creator="MotoHuddle">
   <metadata>
     <name>${route.title}</name>
     <desc>${route.description}</desc>
@@ -42,7 +42,7 @@ export const CuratedDestinations: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${route.id}-bikers-telemetry.gpx`;
+    a.download = `${route.id}-motohuddle-telemetry.gpx`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

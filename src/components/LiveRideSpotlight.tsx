@@ -44,7 +44,7 @@ export const LiveRideSpotlight: React.FC = () => {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-            Group rides often break apart at traffic lights and mountain hairpins. Bikers synchronizes the whole pack with real-time telemetry, automated convoy sweepers, and dedicated escort car oversight.
+            Group rides often break apart at traffic lights and mountain hairpins. MotoHuddle synchronizes the whole pack with real-time telemetry, automated convoy sweepers, and dedicated escort car oversight.
           </p>
         </div>
 
@@ -411,7 +411,7 @@ export const LiveRideSpotlight: React.FC = () => {
               </div>
 
               <p className="text-xs text-light-muted dark:text-dark-muted leading-relaxed">
-                When canyon passes lose 4G/5G, Bikers hops packet telemetry peer-to-peer between phone Bluetooth and Wi-Fi Direct antennas across all bikes in a 2km radius.
+                When canyon passes lose 4G/5G, MotoHuddle hops packet telemetry peer-to-peer between phone Bluetooth and Wi-Fi Direct antennas across all bikes in a 2km radius.
               </p>
             </div>
 

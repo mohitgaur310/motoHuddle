@@ -13,16 +13,16 @@ export const ThemeComparison: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Dual Ergonomic Display Modes</span>
+            <span>Light & Dark Mode</span>
           </div>
           <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
-            Engineered for Noon Glare &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-amber via-brand-crimson to-brand-purple">
-              Night Touring Stealth.
+            Made for Midday Sun &{' '}
+            <span className="text-brand-blue">
+              Night Rides.
             </span>
           </h2>
           <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-            Motorcyclists face extreme lighting shifts: blazing direct sun on handlebar phone mounts, followed by pitch-black mountain passes. MotoHuddle shifts seamlessly to safeguard rider focus.
+            Riders go from bright sun on a handlebar mount to dark highways after sunset. Use light mode, dark mode, or let MotoHuddle follow your phone's setting.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export const ThemeComparison: React.FC = () => {
               }`}
             >
               <Sun className="w-4 h-4 text-white" />
-              <span>☀️ High-Glare Sun Mode</span>
+              <span>☀️ Light Mode</span>
             </button>
             <button
               onClick={() => setTheme('dark')}
@@ -49,7 +49,7 @@ export const ThemeComparison: React.FC = () => {
               }`}
             >
               <Moon className="w-4 h-4 text-purple-200" />
-              <span>🌙 Night Touring Stealth</span>
+              <span>🌙 Dark Mode</span>
             </button>
           </div>
         </div>
@@ -65,26 +65,23 @@ export const ThemeComparison: React.FC = () => {
                   <Sun className="w-4 h-4" />
                 </div>
                 <h4 className="font-montserrat font-black text-lg">
-                  Daylight Sun Mode
+                  Light Mode
                 </h4>
               </div>
-              <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white text-slate-800 shadow-sm border border-slate-200">
-                #F3F4F6 RADIAL
-              </span>
             </div>
 
             <p className="text-xs text-[#64748B] mb-6 leading-relaxed">
-              Tuned for direct midday sun reflection on helmet visors and handlebar mounts. Features pure charcoal #0F172A typography for extreme contrast and instant legibility at speed.
+              A light background with dark text, so screens stay readable in bright daylight.
             </p>
 
             {/* Mock Light HUD Snippet */}
             <div className="p-4 rounded-2xl bg-white border border-[#DBE3EE] shadow-sm space-y-3">
               <div className="flex justify-between items-center text-xs">
-                <span className="font-bold text-slate-500 uppercase text-[10px]">Stelvio Hairpin 24</span>
+                <span className="font-bold text-slate-500 uppercase text-[10px]">Nandi Hills Hairpin 9</span>
                 <span className="font-black text-emerald-600 font-mono">CONVOY ACTIVE</span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="font-montserrat font-black text-3xl text-[#0F172A]">88 <span className="text-xs font-bold text-slate-500">KM/H</span></span>
+                <span className="font-montserrat font-black text-3xl text-[#0F172A]">48 <span className="text-xs font-bold text-slate-500">KM/H</span></span>
                 <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">Lead Gap: 140m</span>
               </div>
               <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
@@ -95,11 +92,11 @@ export const ThemeComparison: React.FC = () => {
             <div className="mt-6 grid grid-cols-2 gap-3 text-xs">
               <div className="flex items-center gap-2 text-slate-700">
                 <Eye className="w-4 h-4 text-amber-600" />
-                <span>Anti-Glare 7:1 Contrast</span>
+                <span>High-contrast text</span>
               </div>
               <div className="flex items-center gap-2 text-slate-700">
                 <Shield className="w-4 h-4 text-blue-600" />
-                <span>Polarized Visor Safe</span>
+                <span>Readable in sunlight</span>
               </div>
             </div>
           </div>
@@ -112,26 +109,23 @@ export const ThemeComparison: React.FC = () => {
                   <Moon className="w-4 h-4" />
                 </div>
                 <h4 className="font-montserrat font-black text-lg">
-                  Night Touring Stealth
+                  Dark Mode
                 </h4>
               </div>
-              <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#202020] text-purple-300 border border-white/10">
-                #111315 ASPHALT
-              </span>
             </div>
 
             <p className="text-xs text-[#A4A4A4] mb-6 leading-relaxed">
-              Deep asphalt black #111315 prevents pupil contraction on pitch-black rural roads. Subtle purple and electric blue glow accents keep your night-adapted peripheral vision intact.
+              A near-black background that cuts screen glare on dark roads at night.
             </p>
 
             {/* Mock Dark HUD Snippet */}
             <div className="p-4 rounded-2xl bg-[#202020] border border-white/10 shadow-md space-y-3">
               <div className="flex justify-between items-center text-xs">
-                <span className="font-bold text-zinc-400 uppercase text-[10px]">Stelvio Hairpin 24</span>
+                <span className="font-bold text-zinc-400 uppercase text-[10px]">Nandi Hills Hairpin 9</span>
                 <span className="font-black text-emerald-400 font-mono">CONVOY ACTIVE</span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="font-montserrat font-black text-3xl text-white">88 <span className="text-xs font-bold text-zinc-400">KM/H</span></span>
+                <span className="font-montserrat font-black text-3xl text-white">48 <span className="text-xs font-bold text-zinc-400">KM/H</span></span>
                 <span className="text-xs font-bold text-purple-300 bg-purple-950/60 border border-purple-500/30 px-2.5 py-1 rounded-lg">Lead Gap: 140m</span>
               </div>
               <div className="h-2 w-full bg-zinc-800 rounded-full overflow-hidden">
@@ -142,11 +136,11 @@ export const ThemeComparison: React.FC = () => {
             <div className="mt-6 grid grid-cols-2 gap-3 text-xs">
               <div className="flex items-center gap-2 text-zinc-300">
                 <Battery className="w-4 h-4 text-emerald-400" />
-                <span>65% OLED Battery Saving</span>
+                <span>Less glare at night</span>
               </div>
               <div className="flex items-center gap-2 text-zinc-300">
                 <Eye className="w-4 h-4 text-brand-purple" />
-                <span>Zero Blue Light Fatigue</span>
+                <span>Easier on OLED batteries</span>
               </div>
             </div>
           </div>

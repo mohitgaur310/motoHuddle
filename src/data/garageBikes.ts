@@ -1,61 +1,43 @@
 import type { GarageBike } from '../types';
 
+// Demo garage. Same fields the app stores for a vehicle: type, model, nickname, number plate, photo.
 export const GARAGE_BIKES: GarageBike[] = [
   {
-    id: 'bike-bmw-gs',
-    name: 'BMW R 1250 GS Trophy Edition',
-    category: 'Adventure',
-    brand: 'BMW Motorrad',
-    engine: '1254cc Boxer Twin ShiftCam',
-    horsepower: 136,
-    torque: '143 Nm @ 6,250 rpm',
-    weightKg: 249,
-    mods: ['Akrapovič Titanium Slip-on', 'Touratech Crash Bars', 'Garmin Zumo XT Telemetry Rig', 'High-Output Denali D7 LED Pods'],
-    tireLifePercent: 88,
-    serviceDueDays: 114,
+    id: 'bike-himalayan',
+    vehicleType: 'bike',
+    model: 'Royal Enfield Himalayan 450',
+    nickName: 'The Mountain Goat',
+    plate: 'KA 01 AB 1234',
     image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80',
   },
   {
-    id: 'bike-ducati-panigale',
-    name: 'Ducati Panigale V4 S Corse',
-    category: 'Superbike',
-    brand: 'Ducati',
-    engine: '1103cc Desmosedici Stradale 90° V4',
-    horsepower: 215,
-    torque: '123.6 Nm @ 9,500 rpm',
-    weightKg: 195,
-    mods: ['Full Akrapovič Titanium Racing Line', 'Marchesini Forged Magnesium Rims', 'Ohlins Smart EC 2.0 Telemetry Kit'],
-    tireLifePercent: 72,
-    serviceDueDays: 45,
+    id: 'bike-ktm-390',
+    vehicleType: 'bike',
+    model: 'KTM 390 Duke',
+    plate: 'KA 05 CD 5678',
     image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80',
   },
   {
-    id: 'bike-triumph-scrambler',
-    name: 'Triumph Scrambler 1200 XE',
-    category: 'Scrambler',
-    brand: 'Triumph',
-    engine: '1200cc Bonneville High Power Parallel Twin',
-    horsepower: 89,
-    torque: '110 Nm @ 4,500 rpm',
-    weightKg: 207,
-    mods: ['Arrow High-mount Brushed Pipes', 'Barkbusters Handguards', 'MotoHuddle SOS Satellite Relay Mount'],
-    tireLifePercent: 94,
-    serviceDueDays: 180,
+    id: 'bike-scrambler-400',
+    vehicleType: 'bike',
+    model: 'Triumph Scrambler 400 X',
+    nickName: 'Weekend Scrambler',
     image: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80',
   },
   {
-    id: 'escort-ford-raptor',
-    name: 'Convoy Escort Unit: Ford Ranger Raptor 4x4',
-    category: 'Escort Support',
-    brand: 'MotoHuddle Squad Support',
-    engine: '3.0L Twin-Turbo EcoBoost V6 (392 HP)',
-    horsepower: 392,
-    torque: '583 Nm @ 3,500 rpm',
-    weightKg: 2470,
-    mods: ['Fold-down Hydraulic Motorcycle Recovery Ramp', 'Onboard 120L Spare Fuel Cell', 'Level-3 Advanced Trauma Medic Kit', 'Roof Strobe Bar & High-Gain VHF Comms'],
-    tireLifePercent: 95,
-    serviceDueDays: 210,
+    id: 'car-scorpio-n',
+    vehicleType: 'car',
+    model: 'Mahindra Scorpio-N',
+    nickName: 'Safety Car',
+    plate: 'KA 03 GH 3456',
     image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
-    isEscortVehicle: true,
   },
 ];
+
+/** Same display rules as the app's profile garage. */
+export const garageTitle = (v: GarageBike) => v.nickName?.trim() || v.model;
+export const garageMeta = (v: GarageBike) => v.plate?.trim() || v.model;
+export const garageTag = (v: GarageBike, index: number) => {
+  const type = v.vehicleType === 'car' ? 'Car' : 'Bike';
+  return index === 0 ? `Primary · ${type}` : type;
+};

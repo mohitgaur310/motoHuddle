@@ -5,7 +5,6 @@ import { Logo } from './ui';
 
 interface MobileHeaderProps {
   onOpenDownload: () => void;
-  onOpenPublicRides: () => void;
 }
 
 const LINKS = [
@@ -19,7 +18,7 @@ const LINKS = [
 const rowClass =
   'flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-left text-sm font-semibold text-m-ink active:bg-m-tint';
 
-export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenDownload, onOpenPublicRides }) => {
+export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenDownload }) => {
   const { isDark, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
 
@@ -70,17 +69,6 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenDownload, onOp
                 <ChevronRight className="h-4 w-4 text-m-muted" />
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                onOpenPublicRides();
-              }}
-              className={rowClass}
-            >
-              Explore Public Rides
-              <ChevronRight className="h-4 w-4 text-m-muted" />
-            </button>
             <button type="button" onClick={toggleTheme} className={rowClass}>
               Switch to {isDark ? 'light' : 'dark'} mode
               {isDark ? <Sun className="h-4 w-4 text-m-muted" /> : <Moon className="h-4 w-4 text-m-muted" />}

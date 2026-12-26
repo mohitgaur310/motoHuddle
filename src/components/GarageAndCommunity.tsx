@@ -1,38 +1,20 @@
 import React, { useState } from 'react';
-import { 
-  Wrench, 
-  Gauge, 
-  Users, 
-  Heart, 
-  MessageSquare, 
-  Share2, 
-  CheckCircle, 
-  Truck, 
-  Calendar
+import {
+  Wrench,
+  Users,
+  CheckCircle,
+  ChevronRight,
+  Bike,
+  Car
 } from 'lucide-react';
-import { GARAGE_BIKES } from '../data/garageBikes';
-import { COMMUNITY_POSTS } from '../data/communityFeed';
+import { GARAGE_BIKES, garageTitle, garageMeta, garageTag } from '../data/garageBikes';
+import { CommunityShowcase } from './CommunityShowcase';
 
 export const GarageAndCommunity: React.FC = () => {
   const [selectedBikeId, setSelectedBikeId] = useState(GARAGE_BIKES[0].id);
-  const [postLikes, setPostLikes] = useState<{ [key: string]: number }>({
-    'post-1': 342,
-    'post-2': 512,
-    'post-3': 678,
-  });
-  const [likedPosts, setLikedPosts] = useState<{ [key: string]: boolean }>({});
-
-  const activeBike = GARAGE_BIKES.find(b => b.id === selectedBikeId) || GARAGE_BIKES[0];
-
-  const handleLike = (id: string) => {
-    if (likedPosts[id]) {
-      setPostLikes(prev => ({ ...prev, [id]: prev[id] - 1 }));
-      setLikedPosts(prev => ({ ...prev, [id]: false }));
-    } else {
-      setPostLikes(prev => ({ ...prev, [id]: prev[id] + 1 }));
-      setLikedPosts(prev => ({ ...prev, [id]: true }));
-    }
-  };
+  const activeIndex = Math.max(0, GARAGE_BIKES.findIndex(b => b.id === selectedBikeId));
+  const activeBike = GARAGE_BIKES[activeIndex];
+  const activeTitle = garageTitle(activeBike);
 
   return (
     <section id="digital-garage" className="py-24 relative bg-topo-pattern">
@@ -45,49 +27,49 @@ export const GarageAndCommunity: React.FC = () => {
               
               <div className="pt-4 md:pt-0">
                 <div className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-brand-blue tracking-tight">
-                  50,000+
+                  Lobby
                 </div>
                 <div className="text-xs uppercase font-bold text-light-muted dark:text-dark-muted mt-2 tracking-wider">
-                  Miles Logged
+                  Check-in Window
                 </div>
                 <div className="text-[11px] text-light-subtle dark:text-zinc-400 mt-0.5">
-                  Across 38 Countries
+                  Riders check in before rollout
                 </div>
               </div>
 
               <div className="pt-4 md:pt-0">
-                <div className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-brand-crimson tracking-tight">
-                  1,200+
+                <div className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-brand-blue tracking-tight">
+                  Live
                 </div>
                 <div className="text-xs uppercase font-bold text-light-muted dark:text-dark-muted mt-2 tracking-wider">
-                  Motorbike Clubs
+                  Convoy Map
                 </div>
                 <div className="text-[11px] text-light-subtle dark:text-zinc-400 mt-0.5">
-                  Hosting Weekly Huddles
+                  See every rider on the route
                 </div>
               </div>
 
               <div className="pt-4 md:pt-0">
                 <div className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-emerald-500 tracking-tight">
-                  99.8%
+                  SOS
                 </div>
                 <div className="text-xs uppercase font-bold text-light-muted dark:text-dark-muted mt-2 tracking-wider">
-                  Safe Arrivals
+                  Countdown Alert
                 </div>
                 <div className="text-[11px] text-light-subtle dark:text-zinc-400 mt-0.5">
-                  Zero Lost Riders Standard
+                  Pushed to the whole convoy
                 </div>
               </div>
 
               <div className="pt-4 md:pt-0">
                 <div className="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-brand-amber tracking-tight">
-                  4.9 ★
+                  Ride
                 </div>
                 <div className="text-xs uppercase font-bold text-light-muted dark:text-dark-muted mt-2 tracking-wider">
-                  Store Ratings
+                  Summary
                 </div>
                 <div className="text-[11px] text-light-subtle dark:text-zinc-400 mt-0.5">
-                  14,000+ Verified Reviews
+                  Distance, time and avg speed
                 </div>
               </div>
 
@@ -99,141 +81,115 @@ export const GarageAndCommunity: React.FC = () => {
         <div className="mb-24">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-crimson/10 text-brand-crimson text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
               <Wrench className="w-3.5 h-3.5" />
-              <span>Multi-Vehicle Fleet Management</span>
+              <span>Your Garage</span>
             </div>
             <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
               Digital Garage.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-crimson to-brand-blue">
-                Bikes & Support Escort Cars.
+              <span className="text-brand-blue">
+                Bikes & Safety Cars.
               </span>
             </h2>
             <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-              Riders are rarely single-machine enthusiasts. Store your dual-sport, canyon superbike, and chase recovery truck all in one synchronized telemetry hub.
+              Add your bikes and cars to the garage on your profile, with a photo, model, number plate and nickname.
             </p>
           </div>
 
-          {/* Bike Selection Tabs */}
-          <div className="flex items-center justify-center gap-3 flex-wrap mb-10">
-            {GARAGE_BIKES.map((bike) => {
-              const isSelected = selectedBikeId === bike.id;
-              const isEscort = bike.isEscortVehicle;
-              return (
-                <button
-                  key={bike.id}
-                  onClick={() => setSelectedBikeId(bike.id)}
-                  className={`flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border text-xs font-montserrat font-bold transition-all ${
-                    isSelected
-                      ? isEscort
-                        ? 'bg-emerald-500 text-white border-emerald-500 shadow-lg'
-                        : 'bg-brand-blue text-white border-brand-blue shadow-glow-blue'
-                      : 'bg-light-surface dark:bg-dark-surface border-light-border dark:border-dark-border text-light-muted dark:text-dark-muted hover:border-slate-400'
-                  }`}
-                >
-                  {isEscort ? <Truck className="w-4 h-4" /> : <Gauge className="w-4 h-4" />}
-                  <span>{bike.name.split(':')[0]}</span>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto items-start">
+
+            {/* Profile "My Garage" list, as in the app */}
+            <div className="lg:col-span-5 glass-card rounded-3xl p-5 border border-light-border dark:border-dark-border shadow-xl">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-montserrat font-bold text-base text-light-text dark:text-dark-text">My Garage</h3>
+                <span className="text-xs font-bold text-brand-blue">+ Add Vehicle</span>
+              </div>
+
+              <div className="space-y-3">
+                {GARAGE_BIKES.map((v, index) => {
+                  const isSelected = v.id === activeBike.id;
+                  return (
+                    <button
+                      key={v.id}
+                      onClick={() => setSelectedBikeId(v.id)}
+                      aria-label={`View ${garageTitle(v)}`}
+                      className={`w-full flex items-center gap-3 p-2.5 rounded-2xl border text-left transition-all ${
+                        isSelected
+                          ? 'border-brand-blue bg-brand-blue/5 ring-1 ring-brand-blue'
+                          : 'border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:border-slate-400'
+                      }`}
+                    >
+                      <img src={v.image} alt={garageTitle(v)} className="w-16 h-12 rounded-xl object-cover shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <div className="font-bold text-sm text-light-text dark:text-dark-text truncate">{garageTitle(v)}</div>
+                        <div className="text-xs text-light-muted dark:text-dark-muted truncate">{garageMeta(v)}</div>
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-brand-blue/10 text-brand-blue text-[10px] font-bold">
+                          {garageTag(v, index)}
+                        </span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-light-muted dark:text-dark-muted shrink-0" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Vehicle detail view, as in the app */}
+            <div className="lg:col-span-7 glass-card rounded-3xl overflow-hidden border border-light-border dark:border-dark-border shadow-2xl">
+              <div className="relative h-64 sm:h-72">
+                <img src={activeBike.image} alt={activeTitle} className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/75" />
+                <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/50 text-white text-[11px] font-bold">
+                  {activeIndex + 1} / {GARAGE_BIKES.length}
+                </div>
+                <div className="absolute bottom-4 left-5 right-5 text-white">
+                  <div className="text-[11px] font-bold tracking-widest opacity-80">
+                    GARAGE · {activeBike.vehicleType === 'car' ? 'CAR' : 'BIKE'}
+                  </div>
+                  <h3 className="font-montserrat font-black text-2xl leading-tight">{activeTitle}</h3>
+                  {activeBike.model !== activeTitle && (
+                    <div className="text-sm opacity-90">{activeBike.model}</div>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-5 sm:p-6 space-y-4">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold">
+                  {activeBike.vehicleType === 'car' ? <Car className="w-3.5 h-3.5" /> : <Bike className="w-3.5 h-3.5" />}
+                  {garageTag(activeBike, activeIndex)}
+                </span>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3 rounded-2xl border border-light-border dark:border-dark-border">
+                    <div className="text-[10px] uppercase font-bold text-light-muted dark:text-dark-muted">Model</div>
+                    <div className="font-bold text-sm text-light-text dark:text-dark-text mt-0.5">{activeBike.model}</div>
+                  </div>
+                  {activeBike.plate && (
+                    <div className="p-3 rounded-2xl border border-light-border dark:border-dark-border">
+                      <div className="text-[10px] uppercase font-bold text-light-muted dark:text-dark-muted">Plate</div>
+                      <div className="font-mono font-bold text-sm tracking-wider text-light-text dark:text-dark-text mt-0.5">{activeBike.plate}</div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Interactive Bike Specs Card */}
-          <div className="glass-card rounded-3xl overflow-hidden border border-light-border dark:border-dark-border shadow-2xl max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              
-              {/* Bike Image Column */}
-              <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-full">
-                <img 
-                  src={activeBike.image} 
-                  alt={activeBike.name} 
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent lg:hidden" />
-                <div className="absolute bottom-4 left-4 right-4 lg:hidden">
-                  <div className="text-xs uppercase font-bold text-brand-blue">
-                    {activeBike.category}
-                  </div>
-                  <h3 className="font-montserrat font-black text-xl text-white">
-                    {activeBike.name}
-                  </h3>
-                </div>
-              </div>
-
-              {/* Specs & Mod List Column */}
-              <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
-                
-                <div className="hidden lg:block">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-brand-blue/10 text-brand-blue font-bold text-[11px] uppercase tracking-wider mb-2">
-                    {activeBike.isEscortVehicle ? 'Support Chase Vehicle' : `${activeBike.category} Division`}
-                  </div>
-                  <h3 className="font-montserrat font-black text-2xl text-light-text dark:text-dark-text">
-                    {activeBike.name}
-                  </h3>
-                  <div className="text-xs text-light-muted dark:text-dark-muted mt-1">
-                    Brand: <strong className="text-light-text dark:text-white">{activeBike.brand}</strong>
-                  </div>
-                </div>
-
-                {/* Performance Metrics Bar */}
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="p-3 rounded-2xl bg-light-input dark:bg-dark-surfaceAlt border border-light-border dark:border-dark-border text-center">
-                    <div className="text-[10px] uppercase font-bold text-light-muted dark:text-dark-muted">Horsepower</div>
-                    <div className="font-montserrat font-black text-lg text-brand-crimson mt-0.5">
-                      {activeBike.horsepower} <span className="text-xs font-semibold">HP</span>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-2xl bg-light-input dark:bg-dark-surfaceAlt border border-light-border dark:border-dark-border text-center">
-                    <div className="text-[10px] uppercase font-bold text-light-muted dark:text-dark-muted">Weight</div>
-                    <div className="font-montserrat font-black text-lg text-brand-blue mt-0.5">
-                      {activeBike.weightKg} <span className="text-xs font-semibold">KG</span>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-2xl bg-light-input dark:bg-dark-surfaceAlt border border-light-border dark:border-dark-border text-center">
-                    <div className="text-[10px] uppercase font-bold text-light-muted dark:text-dark-muted">Tire Life</div>
-                    <div className="font-montserrat font-black text-lg text-emerald-500 mt-0.5">
-                      {activeBike.tireLifePercent}%
-                    </div>
-                  </div>
-                </div>
-
-                {/* Maintenance Due Alert */}
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-brand-amber/10 border border-brand-amber/30 text-xs">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-brand-amber-dark dark:text-brand-amber" />
-                    <span className="font-bold text-light-text dark:text-dark-text">Scheduled Service Due:</span>
-                  </div>
-                  <span className="font-bold text-brand-amber-dark dark:text-brand-amber">
-                    In {activeBike.serviceDueDays} Days
-                  </span>
-                </div>
-
-                {/* Installed Custom Modifications */}
+          {/* How the garage works in the app */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto mt-8">
+            {[
+              { title: 'Add a bike or a car', text: 'Pick the vehicle type, search for the model and add a photo.' },
+              { title: 'Plate & nickname', text: 'Add the number plate and a nickname if you like. Your first vehicle is your primary.' },
+              { title: 'Use it on rides', text: 'Choose your bike when you create a trip, or offer your car as the safety vehicle.' },
+            ].map((item) => (
+              <div key={item.title} className="p-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-start gap-3">
+                <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-montserrat font-bold text-xs uppercase tracking-wider text-light-muted dark:text-dark-muted mb-2">
-                    Fitted Equipment & Performance Mods
-                  </h4>
-                  <div className="space-y-1.5">
-                    {activeBike.mods.map((mod, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-light-text dark:text-dark-text">
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                        <span>{mod}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <div className="font-bold text-sm text-light-text dark:text-dark-text">{item.title}</div>
+                  <p className="text-xs text-light-muted dark:text-dark-muted mt-0.5">{item.text}</p>
                 </div>
-
-                <div className="pt-2">
-                  <div className="text-[11px] text-light-muted dark:text-dark-muted italic">
-                    Engine: {activeBike.engine} • Peak Torque: {activeBike.torque}
-                  </div>
-                </div>
-
               </div>
-
-            </div>
+            ))}
           </div>
 
         </div>
@@ -242,98 +198,22 @@ export const GarageAndCommunity: React.FC = () => {
         <div id="community-feed">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold uppercase tracking-wider mb-3">
               <Users className="w-3.5 h-3.5" />
-              <span>Social Rider Network</span>
+              <span>Social & Community</span>
             </div>
             <h2 className="font-montserrat font-black text-3xl sm:text-4xl md:text-5xl tracking-tight text-light-text dark:text-dark-text mb-4">
-              Rider Feed &{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-crimson">
-                In-App Convoy Chat.
+              Feed, Stories &{' '}
+              <span className="text-brand-blue">
+                Communities.
               </span>
             </h2>
             <p className="text-base sm:text-lg text-light-muted dark:text-dark-muted">
-              Share ride recaps, high-resolution action photos, live GPX telemetry downloads, and coordinate through trip-specific lobby channels.
+              Share your rides, follow riders and run your club, the same way it works in the app.
             </p>
           </div>
 
-          {/* Social Posts Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {COMMUNITY_POSTS.map((post) => (
-              <div
-                key={post.id}
-                className="glass-card rounded-3xl p-6 border border-light-border dark:border-dark-border shadow-lg flex flex-col justify-between space-y-4"
-              >
-                {/* Post Author Bar */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <img 
-                      src={post.avatar} 
-                      alt={post.author} 
-                      className="w-10 h-10 rounded-full object-cover border-2 border-brand-blue"
-                    />
-                    <div>
-                      <div className="font-montserrat font-bold text-sm text-light-text dark:text-dark-text">
-                        {post.author}
-                      </div>
-                      <div className="text-[11px] text-light-muted dark:text-dark-muted">
-                        {post.handle} • {post.timeAgo}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="text-xs font-semibold text-brand-blue">
-                  Riding: {post.bike}
-                </div>
-
-                <p className="text-xs text-light-text dark:text-zinc-300 leading-relaxed">
-                  {post.content}
-                </p>
-
-                {/* Optional Telemetry Box */}
-                {post.gpxStats && (
-                  <div className="p-3 rounded-2xl bg-light-input dark:bg-dark-surfaceAlt border border-light-border dark:border-dark-border grid grid-cols-3 gap-2 text-center text-xs">
-                    <div>
-                      <div className="text-[10px] text-light-muted dark:text-dark-muted font-bold">Dist</div>
-                      <div className="font-bold text-light-text dark:text-white">{post.gpxStats.distance}</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] text-light-muted dark:text-dark-muted font-bold">Elevation</div>
-                      <div className="font-bold text-brand-blue">{post.gpxStats.elevation}</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] text-light-muted dark:text-dark-muted font-bold">Curves</div>
-                      <div className="font-bold text-brand-crimson">{post.gpxStats.curves}</div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Action Interaction Bar */}
-                <div className="pt-3 border-t border-light-border dark:border-dark-border flex items-center justify-between text-xs text-light-muted dark:text-dark-muted">
-                  <button
-                    onClick={() => handleLike(post.id)}
-                    className={`flex items-center gap-1.5 transition-colors ${
-                      likedPosts[post.id] ? 'text-brand-crimson font-bold' : 'hover:text-brand-crimson'
-                    }`}
-                  >
-                    <Heart className={`w-4 h-4 ${likedPosts[post.id] ? 'fill-current' : ''}`} />
-                    <span>{postLikes[post.id]}</span>
-                  </button>
-
-                  <div className="flex items-center gap-1.5">
-                    <MessageSquare className="w-4 h-4" />
-                    <span>{post.comments} comments</span>
-                  </div>
-
-                  <button className="hover:text-light-text dark:hover:text-white transition-colors">
-                    <Share2 className="w-4 h-4" />
-                  </button>
-                </div>
-
-              </div>
-            ))}
-          </div>
+          <CommunityShowcase />
 
         </div>
 

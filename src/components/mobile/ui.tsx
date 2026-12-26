@@ -1,5 +1,6 @@
 import React from 'react';
 import { Play } from 'lucide-react';
+import logo from '../../assets/logo.png';
 
 export const BRAND = 'MotoHuddle';
 
@@ -46,33 +47,14 @@ export const Accent: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   <span className="text-brand-blue-light">{children}</span>
 );
 
-export const Logo: React.FC<{ large?: boolean }> = ({ large = false }) => (
-  <span className={`flex items-center ${large ? 'gap-3' : 'gap-2'}`}>
-    <svg viewBox="0 0 24 29" className={`shrink-0 ${large ? 'h-10 w-[33px]' : 'h-[29px] w-6'}`} aria-hidden="true">
-      <defs>
-        <linearGradient id="mh-logo-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.35" stopColor="#0B0F1A" />
-          <stop offset="1" stopColor="#3B6FE0" />
-        </linearGradient>
-      </defs>
-      <rect width="24" height="29" rx="6" fill="url(#mh-logo-sky)" />
-      <path d="M12 9 L16.5 29 H7.5 Z" fill="#8DB6FF" opacity="0.45" />
-      <path d="M12 9 V27" stroke="#fff" strokeWidth="1" strokeDasharray="3 2" />
-      <circle cx="12" cy="17" r="2" fill="#fff" />
-    </svg>
+export const Logo: React.FC = () => (
+  <span className="flex items-center gap-2">
+    <img src={logo} alt="" className="h-[31px] w-auto shrink-0 object-contain" />
     <span className="flex flex-col">
-      <span
-        className={`font-black uppercase tracking-[-0.01em] text-m-ink ${
-          large ? 'text-[22px] leading-6' : 'text-[14px] leading-[15px]'
-        }`}
-      >
+      <span className="text-[14px] font-black uppercase leading-[15px] tracking-[-0.01em] text-m-ink">
         Moto<Accent>Huddle</Accent>
       </span>
-      <span
-        className={`whitespace-nowrap font-semibold uppercase text-brand-blue-light ${
-          large ? 'text-[11px] leading-[14px]' : 'text-[7px] leading-[9px]'
-        }`}
-      >
+      <span className="whitespace-nowrap text-[7px] font-semibold uppercase leading-[9px] text-brand-blue-light">
         Group rides, together
       </span>
     </span>

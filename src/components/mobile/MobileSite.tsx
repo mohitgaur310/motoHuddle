@@ -10,13 +10,12 @@ import { MobileSocial } from './MobileSocial';
 
 interface MobileSiteProps {
   onOpenDownload: () => void;
-  onOpenPublicRides: () => void;
 }
 
 /** Phone layout (below `md`), following the 390px design. */
-export const MobileSite: React.FC<MobileSiteProps> = ({ onOpenDownload, onOpenPublicRides }) => (
+export const MobileSite: React.FC<MobileSiteProps> = ({ onOpenDownload }) => (
   <>
-    <MobileHeader onOpenDownload={onOpenDownload} onOpenPublicRides={onOpenPublicRides} />
+    <MobileHeader onOpenDownload={onOpenDownload} />
     <main>
       <MobileHero onOpenDownload={onOpenDownload} />
       <MobileGroupRides />

@@ -27,6 +27,7 @@
   --shadow-card: 0 20px 40px rgba(15, 23, 42, 0.08);
   --glass-bg: rgba(255, 255, 255, 0.85);
   --glass-border: rgba(229, 231, 235, 0.8);
+  --nav-glass-bg: rgba(243, 244, 246, 0.55);
   --hero-gradient: radial-gradient(circle at 50% 0%, #EAF2FF 0%, #F3F4F6 45%);
 
   /* Mobile layout */
@@ -58,6 +59,7 @@
   --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.45);
   --glass-bg: rgba(32, 32, 32, 0.75);
   --glass-border: rgba(255, 255, 255, 0.12);
+  --nav-glass-bg: rgba(17, 19, 21, 0.55);
   --hero-gradient: radial-gradient(circle at 50% 0%, #1A1F2C 0%, #111315 50%);
 
   /* Mobile layout */
@@ -101,10 +103,18 @@ body {
 
 /* Glassmorphism helpers */
 .glass-nav {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--glass-border);
+  /* See-through so the blurred page content shows behind the header while scrolling */
+  background: var(--nav-glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  /* No border or shadow: either one shows as a line under the header */
+}
+
+/* Browsers without backdrop-filter get a solid header so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-nav {
+    background: var(--bg-page);
+  }
 }
 
 .glass-card {
@@ -162,4 +172,19 @@ body {
 
 .animate-pulse-ring {
   animation: pulse-ring 2.5s ease-in-out infinite;
+}
+
+/* Group ride journey: progress bar under the active step */
+@keyframes journey-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Hide the scrollbar but keep the element scrollable (touch, trackpad, wheel). */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
